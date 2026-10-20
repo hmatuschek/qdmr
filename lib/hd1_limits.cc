@@ -1,5 +1,6 @@
 #include "hd1_limits.hh"
 #include "hd1_codeplug.hh"
+#include "hd1_callsigndb.hh"
 #include "channel.hh"
 #include "radioid.hh"
 #include "contact.hh"
@@ -15,10 +16,10 @@
 HD1Limits::HD1Limits(QObject *parent)
   : RadioLimits(true, parent)
 {
-  // The address book is a separate session; not supported yet.
-  _hasCallSignDB          = false;
-  _callSignDBImplemented  = false;
-  _numCallSignDBEntries   = 0;
+  // The address book, written in its own session.
+  _hasCallSignDB          = true;
+  _callSignDBImplemented  = true;
+  _numCallSignDBEntries   = HD1CallsignDB::Limit::entries();
 
   _hasSatelliteConfig          = false;
   _satelliteConfigImplemented  = false;

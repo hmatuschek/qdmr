@@ -6,6 +6,7 @@
 
 #include "radio.hh"
 #include "hd1_codeplug.hh"
+#include "hd1_callsigndb.hh"
 
 class HD1Interface;
 
@@ -46,6 +47,8 @@ private:
   bool download(int progressScale, const ErrorStack &err=ErrorStack());
   /** Download, encode, write. */
   bool upload(const ErrorStack &err=ErrorStack());
+  /** Writes the address book (its own session). */
+  bool uploadCallsigns(const ErrorStack &err=ErrorStack());
 
 protected:
   /** The interface to the radio. */
@@ -58,6 +61,8 @@ protected:
   Codeplug::Flags _codeplugFlags;
   /** The configuration to upload. */
   Config *_config;
+  /** The address book to upload. */
+  HD1CallsignDB _callsigns;
   /** The limits, created on first use. */
   static RadioLimits *_limits;
 };
