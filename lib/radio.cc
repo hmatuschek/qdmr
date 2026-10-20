@@ -7,6 +7,7 @@
 #include "gd73_interface.hh"
 #include "dm32uv_interface.hh"
 #include "hd1_interface.hh"
+#include "hd2_interface.hh"
 #include "openrtx_interface.hh"
 
 #include "rd5r.hh"
@@ -18,6 +19,7 @@
 #include "dm1701.hh"
 #include "dm32uv.hh"
 #include "hd1.hh"
+#include "hd2.hh"
 #include "dr1801uv.hh"
 #include "opengd77.hh"
 #include "openuv380.hh"
@@ -288,6 +290,20 @@ Radio::detect(const USBDeviceDescriptor &descr, const RadioInfo &force, const Er
       return nullptr;
     }
     hd1if->deleteLater();
+    return nullptr;
+  } else if ((HD2Interface::interfaceInfo() == descr) && force.isValid() && (RadioInfo::HD2 == force.id())) {
+    // Same cable as the HD1; only probed when asked to.
+    HD2Interface *hd2if = new HD2Interface(descr, err);
+    if (hd2if->isOpen()) {
+      RadioInfo id = hd2if->identifier(err);
+      if (id.isValid() && (RadioInfo::HD2 == id.id()))
+        return new HD2(hd2if);
+      errMsg(err) << "Cannot identify device as an Ailunce HD2.";
+      hd2if->close();
+      hd2if->deleteLater();
+      return nullptr;
+    }
+    hd2if->deleteLater();
     return nullptr;
   }
   return nullptr;

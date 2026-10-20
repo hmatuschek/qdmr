@@ -21,6 +21,7 @@
 #include "dm32uv.hh"
 #include "rt4d.hh"
 #include "hd1.hh"
+#include "hd2.hh"
 
 
 QHash<QString, RadioInfo::Radio>
@@ -53,7 +54,8 @@ RadioInfo::_radiosByName = QHash<QString, RadioInfo::Radio>{
   {"dr1801uv",  RadioInfo::DR1801UV},
   {"dm32uv",    RadioInfo::DM32UV},
   {"rt4d",      RadioInfo::RT4D},
-  {"hd1",       RadioInfo::HD1}
+  {"hd1",       RadioInfo::HD1},
+  {"hd2",       RadioInfo::HD2}
 };
 
 QHash<unsigned, RadioInfo>
@@ -78,7 +80,8 @@ RadioInfo::_radiosById = QHash<unsigned, RadioInfo>{
   {RadioInfo::DR1801UV,  DR1801UV::defaultRadioInfo()},
   {RadioInfo::DM32UV,    DM32UV::defaultRadioInfo()},
   {RadioInfo::RT4D,      RT4D::defaultRadioInfo()},
-  {RadioInfo::HD1,       HD1::defaultRadioInfo()}
+  {RadioInfo::HD1,       HD1::defaultRadioInfo()},
+  {RadioInfo::HD2,       HD2::defaultRadioInfo()}
 };
 
 

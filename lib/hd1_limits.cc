@@ -14,6 +14,13 @@
                    {Frequency::fromMHz(400.), Frequency::fromMHz(480.)}}
 
 HD1Limits::HD1Limits(QObject *parent)
+  : HD1Limits(HD1Codeplug::ZoneBankElement::Limit::zones(),
+              HD1Codeplug::ChannelElement::Limit::nameLength(), parent)
+{
+  // pass...
+}
+
+HD1Limits::HD1Limits(unsigned int zones, unsigned int channelNameLength, QObject *parent)
   : RadioLimits(true, parent)
 {
   // The address book, written in its own session.
@@ -74,7 +81,7 @@ HD1Limits::HD1Limits(QObject *parent)
         Channel::staticMetaObject, 1, HD1Codeplug::ChannelBankElement::Limit::channels(), new RadioLimitObjects {
           { FMChannel::staticMetaObject, new RadioLimitObject {
               { "name", new RadioLimitString(
-                1, HD1Codeplug::ChannelElement::Limit::nameLength(), RadioLimitString::ASCII) },
+                1, channelNameLength, RadioLimitString::ASCII) },
               { "rxFrequency", new RadioLimitFrequencies(HD1_BANDS, RadioLimitIssue::Severity::Critical) },
               { "txFrequency", new RadioLimitTransmitFrequencies(HD1_BANDS) },
               { "power", new RadioLimitEnum {
@@ -94,7 +101,7 @@ HD1Limits::HD1Limits(QObject *parent)
             } },
           { DMRChannel::staticMetaObject, new RadioLimitObject {
               { "name", new RadioLimitString(
-                1, HD1Codeplug::ChannelElement::Limit::nameLength(), RadioLimitString::ASCII) },
+                1, channelNameLength, RadioLimitString::ASCII) },
               { "rxFrequency", new RadioLimitFrequencies(HD1_BANDS, RadioLimitIssue::Severity::Critical) },
               { "txFrequency", new RadioLimitTransmitFrequencies(HD1_BANDS) },
               { "power", new RadioLimitEnum {
@@ -121,7 +128,7 @@ HD1Limits::HD1Limits(QObject *parent)
         } ) );
 
   add("zones", new RadioLimitList(
-        Zone::staticMetaObject, 1, HD1Codeplug::ZoneBankElement::Limit::zones(), new RadioLimitObject {
+        Zone::staticMetaObject, 1, zones, new RadioLimitObject {
           { "name", new RadioLimitString(
             1, HD1Codeplug::ZoneElement::Limit::nameLength(), RadioLimitString::ASCII) },
           { "A", new RadioLimitRefList(0, HD1Codeplug::ZoneElement::Limit::channels(),

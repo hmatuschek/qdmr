@@ -113,6 +113,12 @@ public:
   /** Constructor. */
   explicit HD1CallsignDB(QObject *parent=nullptr);
 
+protected:
+  /** For related models: the image is named after @c model. */
+  HD1CallsignDB(const QString &model, QObject *parent);
+
+public:
+
   bool encode(UserDatabase *db, const Flags &selection=Flags(), const ErrorStack &err=ErrorStack()) override;
 };
 

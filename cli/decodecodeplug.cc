@@ -38,6 +38,7 @@
 #include "dm32uv_codeplug.hh"
 #include "rt4d_codeplug.hh"
 #include "hd1_codeplug.hh"
+#include "hd2_codeplug.hh"
 
 
 template <class Cpl, class Rdr>
@@ -195,6 +196,11 @@ decodeCodeplug(QCommandLineParser &parser, QCoreApplication &app) {
     } break;
   case RadioInfo::HD1:
     if (! decode<HD1Codeplug, DummyFileReader>(config, filename, parser, err)) {
+      logError() << "Cannot decode codeplug '" << filename << "':\n" << err.format();
+      return -1;
+    } break;
+  case RadioInfo::HD2:
+    if (! decode<HD2Codeplug, DummyFileReader>(config, filename, parser, err)) {
       logError() << "Cannot decode codeplug '" << filename << "':\n" << err.format();
       return -1;
     } break;

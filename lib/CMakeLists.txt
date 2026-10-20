@@ -50,6 +50,7 @@ qt_add_library(libdmrconf SHARED
   dm32uv.cc dm32uv_interface.cc dm32uv_limits.cc dm32uv_codeplug.cc dm32uv_callsigndb.cc
   rt4d.cc rt4d_interface.cc rt4d_codeplug.cc rt4d_limits.cc
   hd1.cc hd1_interface.cc hd1_limits.cc hd1_codeplug.cc hd1_callsigndb.cc
+  hd2.cc hd2_interface.cc hd2_limits.cc hd2_codeplug.cc hd2_callsigndb.cc
   task_progress.cc)
 
 target_sources(libdmrconf PUBLIC FILE_SET HEADERS
@@ -95,6 +96,7 @@ target_sources(libdmrconf PUBLIC FILE_SET HEADERS
   dm32uv.hh dm32uv_interface.hh dm32uv_limits.hh dm32uv_codeplug.hh dm32uv_callsigndb.hh
   rt4d.hh rt4d_interface.hh rt4d_codeplug.hh rt4d_limits.hh
   hd1.hh hd1_interface.hh hd1_limits.hh hd1_codeplug.hh hd1_callsigndb.hh
+  hd2.hh hd2_interface.hh hd2_limits.hh hd2_codeplug.hh hd2_callsigndb.hh
   task_progress.hh)
 
 
