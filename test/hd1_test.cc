@@ -6,6 +6,10 @@
 #include "radioid.hh"
 #include "zone.hh"
 #include "configcopyvisitor.hh"
+#include "hd1_callsigndb.hh"
+#include "userdatabase.hh"
+#include <QtEndian>
+#include <QTemporaryFile>
 #include <QtEndian>
 #include <cstring>
 #include <QTest>
@@ -356,6 +360,47 @@ HD1Test::testTXContactReference() {
     qInfo() << "testTXContactReference: no channel has its TX contact in its group list";
 }
 
+
+void
+HD1Test::testAddressBook() {
+  QTemporaryFile file;
+  QVERIFY(file.open());
+  file.write("{\"users\": [");
+  for (unsigned int id: {2620030u, 2620010u, 2620020u})
+    file.write(QString("%1{\"id\": %2, \"callsign\": \"DL1ABC\", \"fname\": \"Name\", "
+                       "\"city\": \"City\", \"state\": \"State\", \"country\": \"Germany\"}")
+               .arg((2620030u == id) ? "" : ", ").arg(id).toUtf8());
+  file.write("]}");
+  file.close();
+  UserDatabase db(false);
+  QVERIFY(db.load(file.fileName()));
+  QCOMPARE(db.count(), 3);
+
+  ErrorStack err;
+  HD1CallsignDB book;
+  QVERIFY2(book.encode(&db, CallsignDB::Flags(), err), err.format().toStdString().c_str());
+
+  // Record order as given; name "<call> <name>"; private call; empty record after the last.
+  for (int i=0; i<db.count(); i++) {
+    HD1CallsignDB::EntryElement el(book.data(i*HD1CallsignDB::EntryElement::size()));
+    QCOMPARE(el.number(), db.user(i).id);
+    QCOMPARE(el.name(), QString("DL1ABC Name"));
+    QCOMPARE(book.data(i*HD1CallsignDB::EntryElement::size())[4], uint8_t(5));
+  }
+  QVERIFY(! HD1CallsignDB::EntryElement(book.data(3*HD1CallsignDB::EntryElement::size())).isValid());
+
+  // Bitmap: three records in use.
+  QCOMPARE(book.data(HD1CallsignDB::Offset::bitmap())[0], uint8_t(0xf8));
+  // Index: record numbers by ascending ID, the last one plus one.
+  QList<unsigned int> byId;
+  for (int i=0; i<db.count(); i++)
+    byId.append(i);
+  std::sort(byId.begin(), byId.end(), [&db](unsigned a, unsigned b) { return db.user(a).id < db.user(b).id; });
+  const uint8_t *index = book.data(HD1CallsignDB::Offset::index());
+  for (int i=0; i<byId.size(); i++)
+    QCOMPARE(qFromLittleEndian<uint32_t>(index + 4*i), byId[i] + ((i == byId.size()-1) ? 1U : 0U));
+  QCOMPARE(qFromLittleEndian<uint32_t>(index + 4*byId.size()), 0xffffffffU);
+}
 
 void
 HD1Test::testChannelBitmap() {

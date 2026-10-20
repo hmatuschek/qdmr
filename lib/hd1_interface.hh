@@ -84,6 +84,11 @@ public:
   /** Retries the info request until the radio answers (it is deaf right after booting). */
   bool waitReady(const ErrorStack &err=ErrorStack());
 
+  /** Writes one 4 KiB block of the address book session (no timestamp, no preamble) at byte
+   * address @c addr of the @c 0x31 space; @c progress goes into the progress byte. */
+  bool writeAddressBookBlock(uint32_t addr, const uint8_t *data, uint8_t progress,
+                             const ErrorStack &err=ErrorStack());
+
 protected slots:
   /** Logs serial port errors except timeouts, which are expected while the radio boots. */
   void onSerialError(QSerialPort::SerialPortError error);
@@ -91,12 +96,15 @@ protected slots:
 protected:
   /** Reads @c len bytes at @c addr (bytes for 0x0f, pages for 0x31) with one request. */
   bool request(uint8_t cmd, uint16_t addr, uint16_t len, uint8_t *data, const ErrorStack &err);
-  /** Writes one frame and checks its acknowledgement. */
-  bool writeFrame(uint8_t cmd, uint16_t addr, const uint8_t *data, uint16_t len, const ErrorStack &err);
+  /** Writes one frame with the given progress byte and checks its acknowledgement. */
+  bool writeFrame(uint8_t cmd, uint16_t addr, const uint8_t *data, uint16_t len, uint8_t progress,
+                  const ErrorStack &err);
   /** Sends @c out and receives exactly @c n bytes into @c in. */
   bool transfer(const QByteArray &out, QByteArray &in, int n, int timeout, const ErrorStack &err);
   /** Discards whatever the radio sends until it is quiet for @c quiet ms. */
   void drain(int quiet, int timeout);
+  /** Progress byte of the next frame of a codeplug write. */
+  uint8_t codeplugProgress() const;
 
 protected:
   /** Whether the radio answered since the last session end. */

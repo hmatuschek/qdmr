@@ -188,17 +188,22 @@ bool
 HD1Interface::write(uint32_t bank, uint32_t addr, uint8_t *data, int nbytes, const ErrorStack &err) {
   switch (bank) {
   case Small:
-    return writeFrame(CMD_SMALL, addr, data, nbytes, err);
+    return writeFrame(CMD_SMALL, addr, data, nbytes, codeplugProgress(), err);
   case Bulk:
     if ((addr % pageSize()) || (nbytes % pageSize())) {
       errMsg(err) << "Bulk writes must be whole pages, got " << nbytes << " bytes at "
                   << Qt::hex << addr << "h.";
       return false;
     }
-    return writeFrame(CMD_BULK, addr/pageSize(), data, nbytes, err);
+    return writeFrame(CMD_BULK, addr/pageSize(), data, nbytes, codeplugProgress(), err);
   }
   errMsg(err) << "Cannot write to memory bank " << bank << ".";
   return false;
+}
+
+uint8_t
+HD1Interface::codeplugProgress() const {
+  return (_writeCount < sizeof(writeProgress)) ? writeProgress[_writeCount] : 0x63;
 }
 
 bool
@@ -259,8 +264,14 @@ HD1Interface::request(uint8_t cmd, uint16_t addr, uint16_t len, uint8_t *data, c
 }
 
 bool
-HD1Interface::writeFrame(uint8_t cmd, uint16_t addr, const uint8_t *data, uint16_t len, const ErrorStack &err) {
-  uint8_t progress = (_writeCount < sizeof(writeProgress)) ? writeProgress[_writeCount] : 0x63;
+HD1Interface::writeAddressBookBlock(uint32_t addr, const uint8_t *data, uint8_t progress,
+                                    const ErrorStack &err) {
+  return writeFrame(CMD_BULK, addr/pageSize(), data, 4*pageSize(), progress, err);
+}
+
+bool
+HD1Interface::writeFrame(uint8_t cmd, uint16_t addr, const uint8_t *data, uint16_t len,
+                         uint8_t progress, const ErrorStack &err) {
   QByteArray req;
   req.append(char(FRAME_START)).append(char(cmd)).append(char(0x01)).append(char(0x01))
       .append(char(progress)).append(char((CMD_BULK == cmd) ? 0x31 : 0x00))

@@ -39,6 +39,8 @@ private slots:
   void testRenamedChannelKeepsBytes();
   /** A TX contact reference qdmr cannot represent is kept. */
   void testDanglingContactKept();
+  /** Address book: records, usage bitmap and ID-sorted index (last entry one too high). */
+  void testAddressBook();
   /** The channel usage bitmap follows the channel list. */
   void testChannelBitmap();
   /** A new channel's TX contact is what the manufacturer's software writes for none. */

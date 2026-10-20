@@ -6,7 +6,8 @@
 RadioLimits *HD1::_limits = nullptr;
 
 HD1::HD1(HD1Interface *device, QObject *parent)
-  : Radio(parent), _dev(device), _name("Ailunce HD1"), _codeplug(), _codeplugFlags(), _config(nullptr)
+  : Radio(parent), _dev(device), _name("Ailunce HD1"), _codeplug(), _codeplugFlags(), _config(nullptr),
+    _callsigns()
 {
   // pass...
 }
@@ -85,9 +86,22 @@ HD1::startUpload(Config *config, const Codeplug::Flags &flags, const ErrorStack 
 
 bool
 HD1::startUploadCallsignDB(UserDatabase *db, const CallsignDB::Flags &selection, const ErrorStack &err) {
-  Q_UNUSED(db); Q_UNUSED(selection);
-  errMsg(err) << "The HD1 address book is not supported yet.";
-  return false;
+  if (StatusIdle != _task)
+    return false;
+  if (! _callsigns.encode(db, selection, err)) {
+    errMsg(err) << "Cannot encode the address book.";
+    return false;
+  }
+  _task = StatusUploadCallsigns;
+  _errorStack = err;
+  if (selection.blocking()) {
+    run();
+    return (StatusIdle == _task);
+  }
+  if (_dev && _dev->isOpen())
+    _dev->moveToThread(this);
+  start();
+  return true;
 }
 
 bool
@@ -125,6 +139,22 @@ HD1::run() {
     emit uploadStarted();
     bool ok = upload(_errorStack);
     _dev->write_finish();
+    _dev->reboot();
+    _dev->close();
+    if (! ok) {
+      _task = StatusError;
+      emit uploadError(this);
+      return;
+    }
+    _task = StatusIdle;
+    emit uploadComplete(this);
+  } else if (StatusUploadCallsigns == _task) {
+    if ((nullptr == _dev) || (! _dev->isOpen())) {
+      emit uploadError(this);
+      return;
+    }
+    emit uploadStarted();
+    bool ok = uploadCallsigns(_errorStack);
     _dev->reboot();
     _dev->close();
     if (! ok) {
@@ -203,6 +233,29 @@ HD1::upload(const ErrorStack &err) {
         return false;
       }
       emit uploadProgress(25 + (75*++frames)/total);
+    }
+  }
+  return true;
+}
+
+bool
+HD1::uploadCallsigns(const ErrorStack &err) {
+  if (! _dev->waitReady(err)) {
+    errMsg(err) << "Cannot start writing the address book.";
+    return false;
+  }
+  unsigned int total = 0, done = 0;
+  for (int i=0; i<_callsigns.image(0).numElements(); i++)
+    total += _callsigns.image(0).element(i).memSize()/HD1CallsignDB::Limit::blockSize();
+  for (int i=0; i<_callsigns.image(0).numElements(); i++) {
+    const DFUFile::Element &el = _callsigns.image(0).element(i);
+    for (uint32_t offset=0; offset<el.memSize(); offset+=HD1CallsignDB::Limit::blockSize(), done++) {
+      const uint8_t *block = reinterpret_cast<const uint8_t *>(el.data().constData()) + offset;
+      if (! _dev->writeAddressBookBlock(el.address()+offset, block, (100*done)/total, err)) {
+        errMsg(err) << "Cannot write the address book.";
+        return false;
+      }
+      emit uploadProgress((100*(done+1))/total);
     }
   }
   return true;

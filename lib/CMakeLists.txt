@@ -49,7 +49,7 @@ qt_add_library(libdmrconf SHARED
   dr1801uv.cc dr1801uv_interface.cc dr1801uv_codeplug.cc dr1801uv_filereader.cc dr1801uv_limits.cc
   dm32uv.cc dm32uv_interface.cc dm32uv_limits.cc dm32uv_codeplug.cc dm32uv_callsigndb.cc
   rt4d.cc rt4d_interface.cc rt4d_codeplug.cc rt4d_limits.cc
-  hd1.cc hd1_interface.cc hd1_limits.cc hd1_codeplug.cc)
+  hd1.cc hd1_interface.cc hd1_limits.cc hd1_codeplug.cc hd1_callsigndb.cc)
 
 target_sources(libdmrconf PUBLIC FILE_SET HEADERS
   BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_BINARY_DIR}
@@ -93,7 +93,7 @@ target_sources(libdmrconf PUBLIC FILE_SET HEADERS
   dr1801uv.hh dr1801uv_interface.hh dr1801uv_codeplug.hh dr1801uv_filereader.hh dr1801uv_limits.hh
   dm32uv.hh dm32uv_interface.hh dm32uv_limits.hh dm32uv_codeplug.hh dm32uv_callsigndb.hh
   rt4d.hh rt4d_interface.hh rt4d_codeplug.hh rt4d_limits.hh
-  hd1.hh hd1_interface.hh hd1_limits.hh hd1_codeplug.hh)
+  hd1.hh hd1_interface.hh hd1_limits.hh hd1_codeplug.hh hd1_callsigndb.hh)
 
 
 set_target_properties(libdmrconf PROPERTIES
