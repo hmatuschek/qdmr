@@ -26,6 +26,13 @@ public:
   explicit HD1(HD1Interface *device=nullptr, QObject *parent=nullptr);
   ~HD1();
 
+protected:
+  /** For related models: takes ownership of the interface, the codeplug and the address book. */
+  HD1(const QString &name, HD1Interface *device, HD1Codeplug *codeplug, HD1CallsignDB *callsigns,
+      QObject *parent=nullptr);
+
+public:
+
   /** Radio info for the HD1. */
   static RadioInfo defaultRadioInfo();
 
@@ -56,13 +63,13 @@ protected:
   /** The name of the radio. */
   QString _name;
   /** The codeplug. */
-  HD1Codeplug _codeplug;
+  HD1Codeplug *_codeplug;
   /** Flags for encoding the codeplug of an upload. */
   Codeplug::Flags _codeplugFlags;
   /** The configuration to upload. */
   Config *_config;
   /** The address book to upload. */
-  HD1CallsignDB _callsigns;
+  HD1CallsignDB *_callsigns;
   /** The limits, created on first use. */
   static RadioLimits *_limits;
 };

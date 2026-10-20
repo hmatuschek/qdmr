@@ -78,9 +78,15 @@ HD1CallsignDB::EntryElement::encode(const UserDatabase::User &user, const ErrorS
  * Implementation of HD1CallsignDB
  * ********************************************************************************************* */
 HD1CallsignDB::HD1CallsignDB(QObject *parent)
+  : HD1CallsignDB("HD1", parent)
+{
+  // pass...
+}
+
+HD1CallsignDB::HD1CallsignDB(const QString &model, QObject *parent)
   : CallsignDB(parent)
 {
-  addImage("Ailunce HD1 address book");
+  addImage(QString("Ailunce %1 address book").arg(model));
 }
 
 bool

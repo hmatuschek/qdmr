@@ -45,7 +45,8 @@ public:
     DM32UV,
     RT4D,
     // Ailunce
-    HD1
+    HD1,
+    HD2
   };
 
 public:

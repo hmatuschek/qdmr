@@ -82,7 +82,11 @@ public:
   bool setDateTime(const QDateTime &datetime, const ErrorStack &err=ErrorStack()) override;
 
   /** Retries the info request until the radio answers (it is deaf right after booting). */
-  bool waitReady(const ErrorStack &err=ErrorStack());
+  virtual bool waitReady(const ErrorStack &err=ErrorStack());
+
+  /** Starts the address book session ("Write Contacts" in the manufacturer's software). On the
+   * HD1 the blocks follow without a preamble once the radio answers. */
+  virtual bool startAddressBookWrite(const ErrorStack &err=ErrorStack());
 
   /** Writes one 4 KiB block of the address book session (no timestamp, no preamble) at byte
    * address @c addr of the @c 0x31 space; @c progress goes into the progress byte. */
@@ -96,15 +100,20 @@ protected slots:
 protected:
   /** Reads @c len bytes at @c addr (bytes for 0x0f, pages for 0x31) with one request. */
   bool request(uint8_t cmd, uint16_t addr, uint16_t len, uint8_t *data, const ErrorStack &err);
+  /** The tag byte (b5) of a read request. The HD1 ignores it and gets 00. */
+  virtual uint8_t readTag(uint8_t cmd, uint16_t addr, uint16_t len) const;
   /** Writes one frame with the given progress byte and checks its acknowledgement. */
   bool writeFrame(uint8_t cmd, uint16_t addr, const uint8_t *data, uint16_t len, uint8_t progress,
                   const ErrorStack &err);
+  /** Writes one frame with the given progress and tag bytes and checks its acknowledgement. */
+  bool writeFrame(uint8_t cmd, uint16_t addr, const uint8_t *data, uint16_t len, uint8_t progress,
+                  uint8_t tag, const ErrorStack &err);
   /** Sends @c out and receives exactly @c n bytes into @c in. */
   bool transfer(const QByteArray &out, QByteArray &in, int n, int timeout, const ErrorStack &err);
   /** Discards whatever the radio sends until it is quiet for @c quiet ms. */
   void drain(int quiet, int timeout);
   /** Progress byte of the next frame of a codeplug write. */
-  uint8_t codeplugProgress() const;
+  virtual uint8_t codeplugProgress() const;
 
 protected:
   /** Whether the radio answered since the last session end. */

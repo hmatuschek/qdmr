@@ -6,10 +6,18 @@
 RadioLimits *HD1::_limits = nullptr;
 
 HD1::HD1(HD1Interface *device, QObject *parent)
-  : Radio(parent), _dev(device), _name("Ailunce HD1"), _codeplug(), _codeplugFlags(), _config(nullptr),
-    _callsigns()
+  : HD1("Ailunce HD1", device, new HD1Codeplug(), new HD1CallsignDB(), parent)
 {
   // pass...
+}
+
+HD1::HD1(const QString &name, HD1Interface *device, HD1Codeplug *codeplug, HD1CallsignDB *callsigns,
+         QObject *parent)
+  : Radio(parent), _dev(device), _name(name), _codeplug(codeplug), _codeplugFlags(), _config(nullptr),
+    _callsigns(callsigns)
+{
+  _codeplug->setParent(this);
+  _callsigns->setParent(this);
 }
 
 HD1::~HD1() {
@@ -40,12 +48,12 @@ HD1::limits() const {
 
 const Codeplug &
 HD1::codeplug() const {
-  return _codeplug;
+  return *_codeplug;
 }
 
 Codeplug &
 HD1::codeplug() {
-  return _codeplug;
+  return *_codeplug;
 }
 
 
@@ -88,7 +96,7 @@ bool
 HD1::startUploadCallsignDB(UserDatabase *db, const CallsignDB::Flags &selection, const ErrorStack &err) {
   if (StatusIdle != _task)
     return false;
-  if (! _callsigns.encode(db, selection, err)) {
+  if (! _callsigns->encode(db, selection, err)) {
     errMsg(err) << "Cannot encode the address book.";
     return false;
   }
@@ -174,10 +182,10 @@ HD1::download(int progressScale, const ErrorStack &err) {
     errMsg(err) << "Cannot start reading the codeplug.";
     return false;
   }
-  QList<HD1Codeplug::Region> regions = HD1Codeplug::Region::reads();
+  QList<HD1Codeplug::Region> regions = _codeplug->readRegions();
   for (int i=0; i<regions.size(); i++) {
     const HD1Codeplug::Region &r = regions[i];
-    uint8_t *ptr = _codeplug.bankData(r.bank, r.address);
+    uint8_t *ptr = _codeplug->bankData(r.bank, r.address);
     if ((nullptr == ptr) || (! _dev->read(r.bank, r.address, ptr, r.size, err))) {
       errMsg(err) << "Cannot read " << r.size << " bytes at " << Qt::hex << r.address
                   << "h of bank " << r.bank << ".";
@@ -185,7 +193,7 @@ HD1::download(int progressScale, const ErrorStack &err) {
     }
     if ((HD1Interface::Small == r.bank) && (0xe800 == r.address)
         && (HD1Interface::model() != QByteArray(reinterpret_cast<const char *>(ptr), r.size))) {
-      errMsg(err) << "Unexpected model, this is not an HD1.";
+      errMsg(err) << "Unexpected model, this is not an " << _codeplug->modelName() << ".";
       return false;
     }
     emit downloadProgress((progressScale*(i+1))/regions.size());
@@ -203,7 +211,7 @@ HD1::upload(const ErrorStack &err) {
   _dev->read_finish();
   _dev->reboot();
 
-  if (! _codeplug.encode(_config, _codeplugFlags, err)) {
+  if (! _codeplug->encode(_config, _codeplugFlags, err)) {
     errMsg(err) << "Cannot encode the codeplug.";
     return false;
   }
@@ -213,7 +221,7 @@ HD1::upload(const ErrorStack &err) {
     return false;
   }
 
-  QList<HD1Codeplug::Region> regions = HD1Codeplug::Region::writes();
+  QList<HD1Codeplug::Region> regions = _codeplug->writeRegions();
   unsigned int frames = 0, total = 0;
   for (const HD1Codeplug::Region &r: regions)
     total += r.size/HD1Codeplug::Region::writeFrameSize(r.bank);
@@ -224,7 +232,7 @@ HD1::upload(const ErrorStack &err) {
       QByteArray chunk(frameSize, char(0xff));
       uint32_t step = (HD1Interface::Bulk == r.bank) ? HD1Interface::pageSize() : 1;
       for (uint32_t i=0; i<frameSize; i+=step) {
-        if (uint8_t *ptr = _codeplug.bankData(r.bank, r.address+offset+i))
+        if (uint8_t *ptr = _codeplug->bankData(r.bank, r.address+offset+i))
           memcpy(chunk.data()+i, ptr, step);
       }
       if (! _dev->write(r.bank, r.address+offset, reinterpret_cast<uint8_t *>(chunk.data()),
@@ -240,15 +248,15 @@ HD1::upload(const ErrorStack &err) {
 
 bool
 HD1::uploadCallsigns(const ErrorStack &err) {
-  if (! _dev->waitReady(err)) {
+  if (! _dev->startAddressBookWrite(err)) {
     errMsg(err) << "Cannot start writing the address book.";
     return false;
   }
   unsigned int total = 0, done = 0;
-  for (int i=0; i<_callsigns.image(0).numElements(); i++)
-    total += _callsigns.image(0).element(i).memSize()/HD1CallsignDB::Limit::blockSize();
-  for (int i=0; i<_callsigns.image(0).numElements(); i++) {
-    const DFUFile::Element &el = _callsigns.image(0).element(i);
+  for (int i=0; i<_callsigns->image(0).numElements(); i++)
+    total += _callsigns->image(0).element(i).memSize()/HD1CallsignDB::Limit::blockSize();
+  for (int i=0; i<_callsigns->image(0).numElements(); i++) {
+    const DFUFile::Element &el = _callsigns->image(0).element(i);
     for (uint32_t offset=0; offset<el.memSize(); offset+=HD1CallsignDB::Limit::blockSize(), done++) {
       const uint8_t *block = reinterpret_cast<const uint8_t *>(el.data().constData()) + offset;
       if (! _dev->writeAddressBookBlock(el.address()+offset, block, (100*done)/total, err)) {

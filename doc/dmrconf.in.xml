@@ -477,6 +477,17 @@
           </para>
         </listitem>
       </varlistentry>
+      <varlistentry>
+        <term><option>hd2</option></term>
+        <listitem>
+          <para>
+            Ailunce HD2, on the same cable as the HD1: always pass
+            <option>--radio</option>=hd2. Every session starts by rebooting the radio into
+            programming mode. Channel names hold 12 characters, and there are up to 256 zones.
+            <command>write-db</command> works as on the HD1.
+          </para>
+        </listitem>
+      </varlistentry>
     </variablelist>
   </refsect1>
 

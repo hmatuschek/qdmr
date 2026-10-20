@@ -104,6 +104,12 @@ HD1Interface::waitReady(const ErrorStack &err) {
 
 
 bool
+HD1Interface::startAddressBookWrite(const ErrorStack &err) {
+  return waitReady(err);
+}
+
+
+bool
 HD1Interface::read_start(uint32_t bank, uint32_t addr, const ErrorStack &err) {
   Q_UNUSED(bank); Q_UNUSED(addr);
   return waitReady(err);
@@ -239,7 +245,7 @@ bool
 HD1Interface::request(uint8_t cmd, uint16_t addr, uint16_t len, uint8_t *data, const ErrorStack &err) {
   QByteArray req;
   req.append(char(FRAME_START)).append(char(cmd)).append(char(0x00)).append(char(0x01))
-      .append(char(0x00)).append(char(0x00))
+      .append(char(0x00)).append(char(readTag(cmd, addr, len)))
       .append(char(len & 0xff)).append(char(len >> 8))
       .append(char(addr & 0xff)).append(char(addr >> 8))
       .append(char(FRAME_END));
@@ -263,6 +269,12 @@ HD1Interface::request(uint8_t cmd, uint16_t addr, uint16_t len, uint8_t *data, c
   return false;
 }
 
+uint8_t
+HD1Interface::readTag(uint8_t cmd, uint16_t addr, uint16_t len) const {
+  Q_UNUSED(cmd); Q_UNUSED(addr); Q_UNUSED(len);
+  return 0x00;
+}
+
 bool
 HD1Interface::writeAddressBookBlock(uint32_t addr, const uint8_t *data, uint8_t progress,
                                     const ErrorStack &err) {
@@ -272,9 +284,15 @@ HD1Interface::writeAddressBookBlock(uint32_t addr, const uint8_t *data, uint8_t 
 bool
 HD1Interface::writeFrame(uint8_t cmd, uint16_t addr, const uint8_t *data, uint16_t len,
                          uint8_t progress, const ErrorStack &err) {
+  return writeFrame(cmd, addr, data, len, progress, (CMD_BULK == cmd) ? 0x31 : 0x00, err);
+}
+
+bool
+HD1Interface::writeFrame(uint8_t cmd, uint16_t addr, const uint8_t *data, uint16_t len,
+                         uint8_t progress, uint8_t tag, const ErrorStack &err) {
   QByteArray req;
   req.append(char(FRAME_START)).append(char(cmd)).append(char(0x01)).append(char(0x01))
-      .append(char(progress)).append(char((CMD_BULK == cmd) ? 0x31 : 0x00))
+      .append(char(progress)).append(char(tag))
       .append(char(len & 0xff)).append(char(len >> 8))
       .append(char(addr & 0xff)).append(char(addr >> 8));
   req.append(reinterpret_cast<const char *>(data), len);

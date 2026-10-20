@@ -137,6 +137,8 @@ public:
 
     /** Size of a record. */
     static constexpr unsigned int size() { return 0x00b0; }
+    /** Sets the length of the name field (default @c Limit::nameLength(); the HD2 has 12). */
+    void setNameLength(unsigned int n);
 
     /** An empty record is all 0xff. */
     bool isValid() const override;
@@ -228,6 +230,10 @@ public:
     };
 
   protected:
+    /** Length of the name field. */
+    unsigned int _nameLength;
+
+  protected:
     /** Some internal offsets. */
     struct Offset: public Element::Offset {
       /// @cond DO_NOT_DOCUMENT
@@ -273,6 +279,8 @@ public:
 
     /** Returns the n-th channel record. */
     virtual ChannelElement channel(unsigned int n) const;
+    /** Sets the length of the channels' name field (see @c ChannelElement::setNameLength()). */
+    void setNameLength(unsigned int n);
 
     /** Decodes all channels (and the synthetic scan list of the scan-add flags). */
     virtual bool decode(Context &ctx, const ErrorStack &err=ErrorStack());
@@ -286,6 +294,10 @@ public:
     struct Limit: Element::Limit {
       static constexpr unsigned int channels() { return 3000; }  ///< Channels.
     };
+
+  protected:
+    /** Length of the channels' name field. */
+    unsigned int _nameLength;
   };
 
   /** A priority contact, 0x48 bytes: DMR ID (LE32) at 0, call type at 4 (4 group, 5 private,
@@ -515,6 +527,9 @@ public:
     static constexpr unsigned int size() { return Limit::zones()*ZoneElement::size(); }
     /** Returns the n-th zone record. */
     virtual ZoneElement zone(unsigned int n) const;
+    /** Sets the number of zones (default @c Limit::zones(); the HD2 has 256). The records
+     * past the default table size must be allocated. */
+    void setZones(unsigned int n);
     /** Decodes all zones. */
     virtual bool decode(Context &ctx, const ErrorStack &err=ErrorStack());
     /** Links all zones. */
@@ -527,6 +542,10 @@ public:
     struct Limit: Element::Limit {
       static constexpr unsigned int zones() { return 250; }  ///< Zones.
     };
+
+  protected:
+    /** Number of zones. */
+    unsigned int _zones;
   };
 
   /** A radio ID, 0x14 bytes: DMR ID (LE32) at 0, name (16 characters, zero padded) at 4. */
@@ -679,6 +698,23 @@ public:
   /** Empty codeplug with all regions allocated. */
   explicit HD1Codeplug(QObject *parent=nullptr);
 
+protected:
+  /** Empty codeplug of a related model: its images are named after @c model and the
+   * @c elements are allocated. */
+  HD1Codeplug(const QString &model, const QList<Region> &elements, QObject *parent=nullptr);
+
+public:
+  /** The regions a codeplug read covers, in order (default @c Region::reads()). */
+  virtual QList<Region> readRegions() const;
+  /** The regions a codeplug write covers, in order (default @c Region::writes()). */
+  virtual QList<Region> writeRegions() const;
+  /** The number of zones (250). */
+  virtual unsigned int zoneCount() const;
+  /** The length of a channel name (14). */
+  virtual unsigned int channelNameLength() const;
+  /** The model name used in messages. */
+  const QString &modelName() const;
+
   Config *preprocess(Config *config, const ErrorStack &err=ErrorStack()) const override;
   bool postprocess(Config *config, const ErrorStack &err=ErrorStack()) const override;
 
@@ -696,6 +732,10 @@ protected:
   virtual bool linkElements(Context &ctx, const ErrorStack &err=ErrorStack());
   /** Encodes all elements. */
   virtual bool encodeElements(Context &ctx, const ErrorStack &err=ErrorStack());
+
+protected:
+  /** The model name. */
+  QString _model;
 };
 
 #endif // HD1_CODEPLUG_HH

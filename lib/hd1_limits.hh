@@ -12,6 +12,10 @@ class HD1Limits : public RadioLimits
 public:
   /** Constructor. */
   explicit HD1Limits(QObject *parent=nullptr);
+
+protected:
+  /** For related models with other table sizes. */
+  HD1Limits(unsigned int zones, unsigned int channelNameLength, QObject *parent=nullptr);
 };
 
 #endif // HD1_LIMITS_HH

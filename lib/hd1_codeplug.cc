@@ -66,7 +66,12 @@ HD1Codeplug::Region::writes() {
 
 uint32_t
 HD1Codeplug::Region::writeFrameSize(HD1Interface::Bank bank) {
-  return (HD1Interface::Bulk == bank) ? 4*HD1Interface::pageSize() : 0x80;
+  switch (bank) {
+  case HD1Interface::Bulk: return 4*HD1Interface::pageSize();
+  case HD1Interface::Info: return 0x10;
+  default: break;
+  }
+  return 0x80;
 }
 
 
@@ -149,7 +154,7 @@ encodeTone(const SelectiveCall &tone) {
  * Implementation of HD1Codeplug::ChannelElement
  * ********************************************************************************************* */
 HD1Codeplug::ChannelElement::ChannelElement(uint8_t *ptr, size_t size)
-  : Element(ptr, size)
+  : Element(ptr, size), _nameLength(Limit::nameLength())
 {
   // pass...
 }
@@ -158,6 +163,11 @@ HD1Codeplug::ChannelElement::ChannelElement(uint8_t *ptr)
   : ChannelElement(ptr, size())
 {
   // pass...
+}
+
+void
+HD1Codeplug::ChannelElement::setNameLength(unsigned int n) {
+  _nameLength = n;
 }
 
 bool
@@ -185,11 +195,11 @@ HD1Codeplug::ChannelElement::clear() {
 
 QString
 HD1Codeplug::ChannelElement::name() const {
-  return readASCII(Offset::name(), Limit::nameLength(), 0x00);
+  return readASCII(Offset::name(), _nameLength, 0x00);
 }
 void
 HD1Codeplug::ChannelElement::setName(const QString &name) {
-  writeASCII(Offset::name(), name, Limit::nameLength(), 0x00);
+  writeASCII(Offset::name(), name, _nameLength, 0x00);
 }
 
 Frequency
@@ -481,7 +491,7 @@ HD1Codeplug::ChannelElement::encode(const Channel *channel, Context &ctx, const 
  * Implementation of HD1Codeplug::ChannelBankElement
  * ********************************************************************************************* */
 HD1Codeplug::ChannelBankElement::ChannelBankElement(uint8_t *ptr, size_t size)
-  : Element(ptr, size)
+  : Element(ptr, size), _nameLength(ChannelElement::Limit::nameLength())
 {
   // pass...
 }
@@ -494,7 +504,14 @@ HD1Codeplug::ChannelBankElement::ChannelBankElement(uint8_t *ptr)
 
 HD1Codeplug::ChannelElement
 HD1Codeplug::ChannelBankElement::channel(unsigned int n) const {
-  return ChannelElement(_data + n*ChannelElement::size());
+  ChannelElement el(_data + n*ChannelElement::size());
+  el.setNameLength(_nameLength);
+  return el;
+}
+
+void
+HD1Codeplug::ChannelBankElement::setNameLength(unsigned int n) {
+  _nameLength = n;
 }
 
 bool
@@ -567,8 +584,8 @@ HD1Codeplug::ChannelBankElement::link(Context &ctx, const ErrorStack &err) {
 
 /** Key for finding a channel's old record: name and both frequencies. */
 static QString
-channelKey(const QString &name, const Frequency &rx, const Frequency &tx) {
-  return QString("%1|%2|%3").arg(name.left(HD1Codeplug::ChannelElement::Limit::nameLength()))
+channelKey(const QString &name, const Frequency &rx, const Frequency &tx, unsigned int nameLength) {
+  return QString("%1|%2|%3").arg(name.left(nameLength))
       .arg(rx.inHz()/10).arg(tx.inHz()/10);
 }
 
@@ -580,8 +597,9 @@ HD1Codeplug::ChannelBankElement::encode(Context &ctx, const ErrorStack &err) {
   QMultiHash<QString, unsigned int> oldByKey;
   for (int i=Limit::channels()-1; i>=0; i--) {
     ChannelElement el(reinterpret_cast<uint8_t *>(old.data()) + i*ChannelElement::size());
+    el.setNameLength(_nameLength);
     if (el.isValid())
-      oldByKey.insert(channelKey(el.name(), el.rxFrequency(), el.txFrequency()), i);
+      oldByKey.insert(channelKey(el.name(), el.rxFrequency(), el.txFrequency(), _nameLength), i);
   }
 
   // First pass: channels with an unchanged name and frequencies claim their old record. Equal
@@ -591,7 +609,7 @@ HD1Codeplug::ChannelBankElement::encode(Context &ctx, const ErrorStack &err) {
   QSet<unsigned int> claimed;
   for (int i=0; i<count; i++) {
     Channel *ch = ctx.config()->channelList()->channel(i);
-    QString key = channelKey(ch->name(), ch->rxFrequency(), ch->txFrequency());
+    QString key = channelKey(ch->name(), ch->rxFrequency(), ch->txFrequency(), _nameLength);
     if (! oldByKey.contains(key))
       continue;
     QList<unsigned int> candidates = oldByKey.values(key);
@@ -1022,7 +1040,7 @@ HD1Codeplug::ZoneElement::encode(const Zone *zone, Context &ctx, const ErrorStac
  * Implementation of HD1Codeplug::ZoneBankElement
  * ********************************************************************************************* */
 HD1Codeplug::ZoneBankElement::ZoneBankElement(uint8_t *ptr, size_t size)
-  : Element(ptr, size)
+  : Element(ptr, size), _zones(Limit::zones())
 {
   // pass...
 }
@@ -1038,9 +1056,14 @@ HD1Codeplug::ZoneBankElement::zone(unsigned int n) const {
   return ZoneElement(_data + n*ZoneElement::size());
 }
 
+void
+HD1Codeplug::ZoneBankElement::setZones(unsigned int n) {
+  _zones = n;
+}
+
 bool
 HD1Codeplug::ZoneBankElement::decode(Context &ctx, const ErrorStack &err) {
-  for (unsigned int i=0; i<Limit::zones(); i++) {
+  for (unsigned int i=0; i<_zones; i++) {
     ZoneElement el = zone(i);
     if (! el.isValid())
       continue;
@@ -1053,7 +1076,7 @@ HD1Codeplug::ZoneBankElement::decode(Context &ctx, const ErrorStack &err) {
 
 bool
 HD1Codeplug::ZoneBankElement::link(Context &ctx, const ErrorStack &err) {
-  for (unsigned int i=0; i<Limit::zones(); i++) {
+  for (unsigned int i=0; i<_zones; i++) {
     if (ctx.has<Zone>(i) && (! zone(i).link(ctx.get<Zone>(i), ctx, err))) {
       errMsg(err) << "Cannot link zone " << (i+1) << ".";
       return false;
@@ -1064,7 +1087,7 @@ HD1Codeplug::ZoneBankElement::link(Context &ctx, const ErrorStack &err) {
 
 bool
 HD1Codeplug::ZoneBankElement::encode(Context &ctx, const ErrorStack &err) {
-  for (unsigned int i=0; i<Limit::zones(); i++) {
+  for (unsigned int i=0; i<_zones; i++) {
     ZoneElement el = zone(i);
     el.clear();
     if (ctx.has<Zone>(i) && (! el.encode(ctx.get<Zone>(i), ctx, err))) {
@@ -1257,13 +1280,44 @@ HD1Codeplug::GeneralSettingsElement::encode(Context &ctx, const ErrorStack &err)
  * Implementation of HD1Codeplug
  * ********************************************************************************************* */
 HD1Codeplug::HD1Codeplug(QObject *parent)
-  : Codeplug(parent)
+  : HD1Codeplug("HD1", Region::elements(), parent)
 {
-  addImage("Ailunce HD1 settings (0x0f)");
-  addImage("Ailunce HD1 memory (0x31)");
-  addImage("Ailunce HD1 info (0x0d)");
-  for (const Region &r: Region::elements())
+  // pass...
+}
+
+HD1Codeplug::HD1Codeplug(const QString &model, const QList<Region> &elements, QObject *parent)
+  : Codeplug(parent), _model(model)
+{
+  addImage(QString("Ailunce %1 settings (0x0f)").arg(model));
+  addImage(QString("Ailunce %1 memory (0x31)").arg(model));
+  addImage(QString("Ailunce %1 info (0x0d)").arg(model));
+  for (const Region &r: elements)
     image(r.bank).addElement(r.address, r.size);
+}
+
+QList<HD1Codeplug::Region>
+HD1Codeplug::readRegions() const {
+  return Region::reads();
+}
+
+QList<HD1Codeplug::Region>
+HD1Codeplug::writeRegions() const {
+  return Region::writes();
+}
+
+unsigned int
+HD1Codeplug::zoneCount() const {
+  return ZoneBankElement::Limit::zones();
+}
+
+unsigned int
+HD1Codeplug::channelNameLength() const {
+  return ChannelElement::Limit::nameLength();
+}
+
+const QString &
+HD1Codeplug::modelName() const {
+  return _model;
 }
 
 uint8_t *
@@ -1333,7 +1387,7 @@ HD1Codeplug::index(Config *config, Context &ctx, const ErrorStack &err) const {
   for (int i=0, d=0; i<config->radioIDs()->count(); i++) {
     if (DMRRadioID *id = config->radioIDs()->get(i)->as<DMRRadioID>()) {
       if (d >= int(RadioIdBankElement::Limit::ids())) {
-        errMsg(err) << "The HD1 holds at most " << RadioIdBankElement::Limit::ids() << " radio IDs.";
+        errMsg(err) << "The " << _model << " holds at most " << RadioIdBankElement::Limit::ids() << " radio IDs.";
         return false;
       }
       ctx.add(id, d++);
@@ -1343,7 +1397,7 @@ HD1Codeplug::index(Config *config, Context &ctx, const ErrorStack &err) const {
   for (int i=0, d=0; i<config->contacts()->count(); i++) {
     if (DMRContact *c = config->contacts()->contact(i)->as<DMRContact>()) {
       if (d >= int(ContactBankElement::Limit::contacts())) {
-        errMsg(err) << "The HD1 holds at most " << ContactBankElement::Limit::contacts() << " contacts.";
+        errMsg(err) << "The " << _model << " holds at most " << ContactBankElement::Limit::contacts() << " contacts.";
         return false;
       }
       ctx.add(c, d++);
@@ -1354,14 +1408,14 @@ HD1Codeplug::index(Config *config, Context &ctx, const ErrorStack &err) const {
     ctx.add(config->rxGroupLists()->list(i), i);
 
   if (config->channelList()->count() > int(ChannelBankElement::Limit::channels())) {
-    errMsg(err) << "The HD1 holds at most " << ChannelBankElement::Limit::channels() << " channels.";
+    errMsg(err) << "The " << _model << " holds at most " << ChannelBankElement::Limit::channels() << " channels.";
     return false;
   }
   for (int i=0; i<config->channelList()->count(); i++)
     ctx.add(config->channelList()->channel(i), i);
 
-  if (config->zones()->count() > int(ZoneBankElement::Limit::zones())) {
-    errMsg(err) << "The HD1 holds at most " << ZoneBankElement::Limit::zones() << " zones.";
+  if (config->zones()->count() > int(zoneCount())) {
+    errMsg(err) << "The " << _model << " holds at most " << zoneCount() << " zones.";
     return false;
   }
   for (int i=0; i<config->zones()->count(); i++)
@@ -1407,12 +1461,16 @@ HD1Codeplug::decodeElements(Context &ctx, const ErrorStack &err) {
     return false;
   }
 
-  if (! ChannelBankElement(bankData(HD1Interface::Bulk, Offset::channels())).decode(ctx, err)) {
+  ChannelBankElement channels(bankData(HD1Interface::Bulk, Offset::channels()));
+  channels.setNameLength(channelNameLength());
+  if (! channels.decode(ctx, err)) {
     errMsg(err) << "Cannot decode channels.";
     return false;
   }
 
-  if (! ZoneBankElement(bankData(HD1Interface::Bulk, Offset::zones())).decode(ctx, err)) {
+  ZoneBankElement zones(bankData(HD1Interface::Bulk, Offset::zones()));
+  zones.setZones(zoneCount());
+  if (! zones.decode(ctx, err)) {
     errMsg(err) << "Cannot decode zones.";
     return false;
   }
@@ -1433,12 +1491,16 @@ HD1Codeplug::linkElements(Context &ctx, const ErrorStack &err) {
   }
 
   // After the group lists: channels are linked to the list with their members.
-  if (! ChannelBankElement(bankData(HD1Interface::Bulk, Offset::channels())).link(ctx, err)) {
+  ChannelBankElement channels(bankData(HD1Interface::Bulk, Offset::channels()));
+  channels.setNameLength(channelNameLength());
+  if (! channels.link(ctx, err)) {
     errMsg(err) << "Cannot link channels.";
     return false;
   }
 
-  if (! ZoneBankElement(bankData(HD1Interface::Bulk, Offset::zones())).link(ctx, err)) {
+  ZoneBankElement zones(bankData(HD1Interface::Bulk, Offset::zones()));
+  zones.setZones(zoneCount());
+  if (! zones.link(ctx, err)) {
     errMsg(err) << "Cannot link zones.";
     return false;
   }
@@ -1482,6 +1544,7 @@ HD1Codeplug::encodeElements(Context &ctx, const ErrorStack &err) {
   }
 
   ChannelBankElement channels(bankData(HD1Interface::Bulk, Offset::channels()));
+  channels.setNameLength(channelNameLength());
   if (! channels.encode(ctx, err)) {
     errMsg(err) << "Cannot encode channels.";
     return false;
@@ -1495,7 +1558,9 @@ HD1Codeplug::encodeElements(Context &ctx, const ErrorStack &err) {
     scan.setEncoded(i, channels.channel(i).isValid() && channels.channel(i).scanAdd());
   }
 
-  if (! ZoneBankElement(bankData(HD1Interface::Bulk, Offset::zones())).encode(ctx, err)) {
+  ZoneBankElement zones(bankData(HD1Interface::Bulk, Offset::zones()));
+  zones.setZones(zoneCount());
+  if (! zones.encode(ctx, err)) {
     errMsg(err) << "Cannot encode zones.";
     return false;
   }
