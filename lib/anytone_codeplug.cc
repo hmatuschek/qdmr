@@ -2756,6 +2756,12 @@ AnytoneCodeplug::MessageBytemapElement::MessageBytemapElement(uint8_t *ptr)
   // pass...
 }
 
+void
+AnytoneCodeplug::MessageBytemapElement::clear() {
+  memset(_data, 0x00, _size);
+  memset(_data, 0xff, numFlags());
+}
+
 
 /* ********************************************************************************************* *
  * Implementation of AnytoneCodeplug::AnalogQuickCallElement
