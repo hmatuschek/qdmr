@@ -2260,12 +2260,12 @@ D868UVCodeplug::encodeSMSMessages(const Flags &flags, Context &ctx, const ErrorS
     unsigned int addr = Offset::messageBanks() + bank*Offset::betweenMessageBanks() + msg_idx*MessageElement::size();
     MessageElement message(data(addr));
     message.setMessage(ctx.get<SMSTemplate>(i)->message());
+    // Singly linked list: every element holds its own index and the index of its successor.
     MessageListElement listElement(data(Offset::messageIndex() + i*Size::messageIndex()));
+    listElement.clear();
     listElement.setIndex(i);
-    if (i > 0) {
-      MessageListElement prevElement(data(Offset::messageIndex() + (i-1)*Size::messageIndex()));
-      prevElement.setIndex(i);
-    }
+    if (i+1 < num_sms_messages)
+      listElement.setNext(i+1);
   }
   return true;
 }
