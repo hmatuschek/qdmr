@@ -467,6 +467,27 @@
           </para>
         </listitem>
       </varlistentry>
+      <varlistentry>
+        <term><option>hd1</option></term>
+        <listitem>
+          <para>
+            Ailunce HD1. It uses a generic CH340 cable, so the radio is never detected
+            automatically: always pass <option>--radio</option>=hd1. <command>write-db</command>
+            fills the radio's address book (up to 99950 entries) from the call-sign database.
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>hd2</option></term>
+        <listitem>
+          <para>
+            Ailunce HD2, on the same cable as the HD1: always pass
+            <option>--radio</option>=hd2. Every session starts by rebooting the radio into
+            programming mode. Channel names hold 12 characters, and there are up to 256 zones.
+            <command>write-db</command> works as on the HD1.
+          </para>
+        </listitem>
+      </varlistentry>
     </variablelist>
   </refsect1>
 
