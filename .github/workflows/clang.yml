@@ -1,4 +1,4 @@
-name: build-linux-clang-14
+name: build-linux-clang-19
 
 on:
   push:
@@ -9,8 +9,8 @@ on:
 env:
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
   BUILD_TYPE: Release
-  CC: /usr/bin/clang-14
-  CXX: /usr/bin/clang++-14
+  CC: /usr/bin/clang-19
+  CXX: /usr/bin/clang++-19
 
 jobs:
   build:
