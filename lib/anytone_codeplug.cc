@@ -2759,7 +2759,7 @@ AnytoneCodeplug::MessageBytemapElement::MessageBytemapElement(uint8_t *ptr)
 void
 AnytoneCodeplug::MessageBytemapElement::clear() {
   memset(_data, 0x00, _size);
-  memset(_data, 0xff, numFlags());
+  memset(_data, 0xff, Limit::numMessages());
 }
 
 
