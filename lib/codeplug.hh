@@ -101,13 +101,16 @@ public:
           return std::min(max, std::max(min, value));
         }
         /** Checks if value is in range. */
-        inline bool in(const T &value) const {
+        bool in(const T &value) const {
           return (value <= max) && (value >= min);
         }
         /** Maps a value from this range to the given range. */
-        inline T mapTo(const Range<T> &other, const T &value) const {
+        T mapTo(const Range<T> &other, const T &value) const {
+          /* There are no means to map values between ranges consistently in all cases. However,
+           * we may require, that mapping any value from range A -> B and then back from B -> A,
+           * the value may not change. This can be done by choosing the closest integer value. */
           T myD = max-min, oD = other.max-other.min;
-          return std::round((static_cast<double>((limit(value) - min)*oD))/myD) + other.min;
+          return std::round(static_cast<double>((limit(value)-min)*oD)/myD) + other.min;
         }
       };
     };

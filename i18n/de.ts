@@ -37,57 +37,57 @@
     <message>
         <location filename="../src/aprssystemdialog.ui" line="20"/>
         <source>Edit APRS System</source>
-        <translation type="unfinished">APRS System bearbeiten</translation>
+        <translation>APRS System bearbeiten</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="30"/>
         <source>Basic</source>
-        <translation type="unfinished">Basis</translation>
+        <translation>Basis</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="42"/>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="52"/>
         <source>Channel</source>
-        <translation type="unfinished">Kanal</translation>
+        <translation>Kanal</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="62"/>
         <source>Source</source>
-        <translation type="unfinished">Quelle</translation>
+        <translation>Quelle</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="100"/>
         <source>Destination</source>
-        <translation type="unfinished">Ziel</translation>
+        <translation>Ziel</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="138"/>
         <source>Path</source>
-        <translation type="unfinished">Pfad</translation>
+        <translation>Pfad</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="145"/>
         <source>Icon</source>
-        <translation type="unfinished">Icon</translation>
+        <translation>Icon</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="152"/>
         <source>Update period [s]</source>
-        <translation type="unfinished">Periode [s]</translation>
+        <translation>Periode [s]</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="159"/>
         <source>Message</source>
-        <translation type="unfinished">Nachricht</translation>
+        <translation>Nachricht</translation>
     </message>
     <message>
         <location filename="../src/aprssystemdialog.ui" line="192"/>
         <source>Extensions</source>
-        <translation type="unfinished">Erweiterungen</translation>
+        <translation>Erweiterungen</translation>
     </message>
 </context>
 <context>
@@ -109,272 +109,272 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../src/application.cc" line="181"/>
-        <location filename="../src/application.cc" line="199"/>
-        <location filename="../src/application.cc" line="521"/>
+        <location filename="../src/application.cc" line="167"/>
+        <location filename="../src/application.cc" line="185"/>
+        <location filename="../src/application.cc" line="507"/>
         <source>Unsaved changes to codeplug.</source>
         <translation>Nicht gespeicherte Änderungen am Codeplug.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="182"/>
-        <location filename="../src/application.cc" line="200"/>
-        <location filename="../src/application.cc" line="522"/>
+        <location filename="../src/application.cc" line="168"/>
+        <location filename="../src/application.cc" line="186"/>
+        <location filename="../src/application.cc" line="508"/>
         <source>There are unsaved changes to the current codeplug. These changes are lost if you proceed.</source>
         <translation>Es gibt nicht gespeicherte Änderungen am Codeplug. Diese gehen verloren, wenn Sie fortfahren.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="208"/>
+        <location filename="../src/application.cc" line="194"/>
         <source>Open codeplug</source>
         <translation>Codeplug öffnen</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="287"/>
-        <location filename="../src/application.cc" line="324"/>
-        <location filename="../src/application.cc" line="363"/>
+        <location filename="../src/application.cc" line="273"/>
+        <location filename="../src/application.cc" line="310"/>
+        <location filename="../src/application.cc" line="349"/>
         <source>Cannot open file</source>
         <translation>Kann Datei nicht öffnen</translation>
     </message>
     <message>
+        <location filename="../src/application.cc" line="204"/>
         <location filename="../src/application.cc" line="218"/>
-        <location filename="../src/application.cc" line="232"/>
-        <location filename="../src/application.cc" line="251"/>
-        <location filename="../src/application.cc" line="364"/>
+        <location filename="../src/application.cc" line="237"/>
+        <location filename="../src/application.cc" line="350"/>
         <source>Cannot read codeplug from file &apos;%1&apos;: %2</source>
         <translation>Kann Codeplug nicht aus Datei &apos;%1&apos; lesen: %2</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="210"/>
+        <location filename="../src/application.cc" line="196"/>
         <source>Codeplug Files (*.yaml *.yml);;Codeplug Files, old format (*.conf *.csv *.txt);;All Files (*)</source>
         <translation>Codeplug Dateien (*.yaml *.yml);;Codeplug Dateien, altes Format (*.conf *.csv *.txt);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="217"/>
+        <location filename="../src/application.cc" line="203"/>
         <source>Cannot read codeplug.</source>
         <translation>Kann Codeplug nicht lesen.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="268"/>
+        <location filename="../src/application.cc" line="254"/>
         <source>Save codeplug</source>
         <translation>Codeplug speichern</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="269"/>
+        <location filename="../src/application.cc" line="255"/>
         <source>Codeplug Files (*.yaml *.yml)</source>
         <translation>Codeplug Dateien (*.yaml *.yml)</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="275"/>
+        <location filename="../src/application.cc" line="261"/>
         <source>Please use new YAML format.</source>
         <translation>Nutze bitte das neue YAML-Format.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="276"/>
+        <location filename="../src/application.cc" line="262"/>
         <source>Saving in the old table-based conf format was disabled with 0.9.0. Reading these files still works.</source>
         <translation>Das Speichern der Config im alten tabellenbasierten Format wurde mit Version 0.9.0 deaktiviert. Das Einlesen dieser Dateien funktioniert nach wie vor.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="288"/>
-        <location filename="../src/application.cc" line="325"/>
+        <location filename="../src/application.cc" line="274"/>
+        <location filename="../src/application.cc" line="311"/>
         <source>Cannot save codeplug to file &apos;%1&apos;: %2</source>
         <translation>Kann Codeplug nicht in Datei &apos;%1&apos; speichern: %2</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="297"/>
+        <location filename="../src/application.cc" line="283"/>
         <source>Cannot save codeplug</source>
         <translation>Kann Codeplug nicht speichern</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="298"/>
+        <location filename="../src/application.cc" line="284"/>
         <source>Cannot save codeplug to file &apos;%1&apos;.</source>
         <translation>Kann Codeplug nicht in Datei &apos;%1&apos; speichern.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="315"/>
+        <location filename="../src/application.cc" line="301"/>
         <source>Export codeplug</source>
         <translation>Codeplug exportieren</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="316"/>
+        <location filename="../src/application.cc" line="302"/>
         <source>CHIRP CSV Files (*.csv)</source>
         <translation>CHIRP CSV Dateien (*.csv)</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="333"/>
+        <location filename="../src/application.cc" line="319"/>
         <source>Cannot export codeplug</source>
         <translation>Kann Codeplug nicht exportieren</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="334"/>
+        <location filename="../src/application.cc" line="320"/>
         <source>Cannot export codeplug to file &apos;%1&apos;:
 %2</source>
         <translation>Kann Codeplug nich in die Datei &apos;%1&apos; exportieren:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="350"/>
+        <location filename="../src/application.cc" line="336"/>
         <source>Import codeplug</source>
         <translation>Codeplug importieren</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="351"/>
+        <location filename="../src/application.cc" line="337"/>
         <source>CHIRP CSV Files (*.csv);;YAML Files (*.yaml *.yml)</source>
         <translation>CHIRP CSV Dateien (*.csv);;YAML Dateien (*.yaml *.yml)</translation>
     </message>
     <message>
+        <location filename="../src/application.cc" line="356"/>
+        <location filename="../src/application.cc" line="364"/>
         <location filename="../src/application.cc" line="370"/>
-        <location filename="../src/application.cc" line="378"/>
-        <location filename="../src/application.cc" line="384"/>
-        <location filename="../src/application.cc" line="397"/>
+        <location filename="../src/application.cc" line="383"/>
         <source>Cannot import codeplug</source>
         <translation>Kann Codeplug nicht importieren</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="371"/>
-        <location filename="../src/application.cc" line="379"/>
-        <location filename="../src/application.cc" line="398"/>
+        <location filename="../src/application.cc" line="357"/>
+        <location filename="../src/application.cc" line="365"/>
+        <location filename="../src/application.cc" line="384"/>
         <source>Cannot import codeplug from &apos;%1&apos;: %2</source>
         <translation>Kann Codeplug nicht aus Datei &apos;%1&apos; importieren: %2</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="385"/>
+        <location filename="../src/application.cc" line="371"/>
         <source>Do not know, how to handle file &apos;%1&apos;.</source>
         <translation>Kann Datei &apos;%1&apos; nicht verabreiten.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="419"/>
+        <location filename="../src/application.cc" line="405"/>
         <source>No matching devices found.</source>
         <translation>Kein passendes Gerät gefunden.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="445"/>
+        <location filename="../src/application.cc" line="431"/>
         <source>Cannot connect to radio</source>
         <translation>Verbindung zum Radio nicht möglich</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="446"/>
+        <location filename="../src/application.cc" line="432"/>
         <source>Cannot connect to radio: %1</source>
         <translation>Kann keine Verbindung zum Gerät herstellen: %1</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="456"/>
+        <location filename="../src/application.cc" line="442"/>
         <source>Radio found</source>
         <translation>Gerät gefunden</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="456"/>
+        <location filename="../src/application.cc" line="442"/>
         <source>Found device &apos;%1&apos;.</source>
         <translation>Gerät &apos;%1&apos; gefunden.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="500"/>
+        <location filename="../src/application.cc" line="486"/>
         <source>Verification success</source>
         <translation>Verifizierung erfolgreich</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="501"/>
+        <location filename="../src/application.cc" line="487"/>
         <source>The codeplug was successfully verified with the radio &apos;%1&apos;</source>
-        <translation type="unfinished">Der aktuelle Codeplug passt zum Gerät &apos;%1&apos;.</translation>
+        <translation>Der aktuelle Codeplug passt zum Gerät &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="545"/>
-        <source>Read ...</source>
-        <translation>Lese …</translation>
+        <location filename="../src/application.cc" line="528"/>
+        <source>Read codeplug</source>
+        <translation>Codeplug lesen</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="555"/>
+        <location filename="../src/application.cc" line="606"/>
+        <source>Write codeplug</source>
+        <translation>Codeplug schreiben</translation>
+    </message>
+    <message>
+        <location filename="../src/application.cc" line="683"/>
+        <source>Write call-sign db</source>
+        <translation>Rufzeichendatenbank schreiben</translation>
+    </message>
+    <message>
+        <location filename="../src/application.cc" line="732"/>
+        <source>Write satellites</source>
+        <translation>Satelliten schreiben</translation>
+    </message>
+    <message>
+        <location filename="../src/application.cc" line="536"/>
         <source>Read error</source>
         <translation>Lesefehler</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="574"/>
+        <location filename="../src/application.cc" line="554"/>
         <source>Read complete</source>
         <translation>Gelesen</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="630"/>
-        <source>Upload ...</source>
-        <translation>Schreibe …</translation>
-    </message>
-    <message>
-        <location filename="../src/application.cc" line="651"/>
-        <location filename="../src/application.cc" line="661"/>
-        <location filename="../src/application.cc" line="673"/>
+        <location filename="../src/application.cc" line="625"/>
+        <location filename="../src/application.cc" line="635"/>
+        <location filename="../src/application.cc" line="647"/>
         <source>Cannot write call-sign DB.</source>
         <translation>Kann Rufzeichendatenbank nicht schreiben.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="652"/>
+        <location filename="../src/application.cc" line="626"/>
         <source>The detected radio &apos;%1&apos; does not support a call-sign DB.</source>
         <translation>Das Gerät &apos;%1&apos; unterstützt keine Rufzeichendatenbank.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="662"/>
+        <location filename="../src/application.cc" line="636"/>
         <source>The detected radio &apos;%1&apos; does support a call-sign DB. This feature, however, is not implemented yet.</source>
         <translation>Das Gerät &apos;%1&apos; unterstützt eine Rufzeichendatenbank. Diese Feature wurde jedoch noch nicht implementiert.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="674"/>
+        <location filename="../src/application.cc" line="648"/>
         <source>QDMR selects the call-signs to be written based on the default DMR ID of the radio. No default ID set.</source>
         <translation>qdmr kuratiert die Rufzeichendatenbank anhand Ihrer DMR ID. Es wurde keine Standard ID definiert.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="711"/>
-        <source>Write call-sign DB ...</source>
-        <translation>Schreibe Rufzeichendatenbank …</translation>
-    </message>
-    <message>
-        <location filename="../src/application.cc" line="732"/>
-        <location filename="../src/application.cc" line="742"/>
+        <location filename="../src/application.cc" line="702"/>
+        <location filename="../src/application.cc" line="712"/>
         <source>Cannot write satellite config.</source>
         <translation>Kann Satelliteneinstellungen nicht schreiben.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="733"/>
+        <location filename="../src/application.cc" line="703"/>
         <source>The detected radio &apos;%1&apos; does not support satellite tracking.</source>
         <translation>Das erkannte Funkgerät &apos;%1&apos; unterstützt kein Statellitentracking.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="743"/>
+        <location filename="../src/application.cc" line="713"/>
         <source>The detected radio &apos;%1&apos; does support satellite tracking. This feature, however, is not implemented yet.</source>
         <translation>Das erkannte Funkgerät bietet zwar Satellitentracking, jedoch ist das Feature noch nicht implementiert.</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="765"/>
-        <source>Write satellite config ...</source>
-        <translation>Satellitenkonfiguration schreiben …</translation>
-    </message>
-    <message>
-        <location filename="../src/application.cc" line="784"/>
+        <location filename="../src/application.cc" line="741"/>
         <source>Write error</source>
         <translation>Schreibfehler</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="796"/>
+        <location filename="../src/application.cc" line="752"/>
         <source>Write complete</source>
         <translation>Geschrieben</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="857"/>
+        <location filename="../src/application.cc" line="812"/>
         <source>%1 (alias for %2 %3)</source>
         <translation>%1 (Alias für %2 %3)</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="459"/>
-        <location filename="../src/application.cc" line="475"/>
-        <location filename="../src/application.cc" line="530"/>
-        <location filename="../src/application.cc" line="601"/>
-        <location filename="../src/application.cc" line="644"/>
-        <location filename="../src/application.cc" line="725"/>
+        <location filename="../src/application.cc" line="445"/>
+        <location filename="../src/application.cc" line="461"/>
+        <location filename="../src/application.cc" line="516"/>
+        <location filename="../src/application.cc" line="580"/>
+        <location filename="../src/application.cc" line="618"/>
+        <location filename="../src/application.cc" line="695"/>
         <source>No radio found</source>
         <translation>Kein Gerät erkannt</translation>
     </message>
     <message>
-        <location filename="../src/application.cc" line="460"/>
-        <location filename="../src/application.cc" line="476"/>
-        <location filename="../src/application.cc" line="531"/>
-        <location filename="../src/application.cc" line="602"/>
-        <location filename="../src/application.cc" line="645"/>
-        <location filename="../src/application.cc" line="726"/>
+        <location filename="../src/application.cc" line="446"/>
+        <location filename="../src/application.cc" line="462"/>
+        <location filename="../src/application.cc" line="517"/>
+        <location filename="../src/application.cc" line="581"/>
+        <location filename="../src/application.cc" line="619"/>
+        <location filename="../src/application.cc" line="696"/>
         <source>No matching device was found.</source>
         <translation>Kein bekanntes Gerät erkannt.</translation>
     </message>
@@ -384,12 +384,12 @@
     <message>
         <location filename="../src/bandwidthselect.cc" line="8"/>
         <source>Narrow (12.5 kHz)</source>
-        <translation type="unfinished">Schmal (12.5 kHz)</translation>
+        <translation>Schmal (12.5 kHz)</translation>
     </message>
     <message>
         <location filename="../src/bandwidthselect.cc" line="9"/>
         <source>Wide (25 kHz)</source>
-        <translation type="unfinished">Breit (25 kHz)</translation>
+        <translation>Breit (25 kHz)</translation>
     </message>
 </context>
 <context>
@@ -402,7 +402,7 @@
     <message>
         <location filename="../src/channeldialog.ui" line="26"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Note:&lt;/span&gt; qdmr provides some auto-completion for channels. That is, start typing the call-sign of a repeater. After three chars are entered, a request is sent to repeaterbook.com to retrieve matching repeaters. These requests may take some time. The results are stored locally in a cache.&lt;/p&gt;&lt;p&gt;A drop-down list will appear, allowing to select a repeater. Once one repeater is selected, the RX/TX frequencies and CTCSS tones are filled in (if applicable).&lt;/p&gt;&lt;p align=&quot;right&quot;&gt;&lt;a href=&quot;#hide&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;hide&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Hinweis:&lt;/span&gt; qdmr bietet Autovervollständigung für Kanäle an, wenn Sie anfangen, das Rufzeichen eines Repeaters einzugeben. Nach drei eingegebenen Zeichen wird eine Anfrage an repeaterbook.com geschickt, um die Informationen der passenden Repeater abzurufen. Diese Anfragen können einen kurzen Moment dauern. Die erhaltenen Ergebnisse werden lokal zwischengespeichert.&lt;/p&gt;&lt;p&gt;Eine drop-down Liste wird erscheinen, die es Ihnen erlaubt, einen Repeater auszuwählen. Wenn Sie einen Repeater ausgewählt haben, werden die RX &amp;amp; TX Frequenzen sowie die CTCSS Subtoneinstellungen ausgefüllt, insofern vorhanden.&lt;/p&gt;&lt;p align=&quot;right&quot;&gt;&lt;a href=&quot;#hide&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;ausblenden&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Hinweis:&lt;/span&gt; qdmr bietet Autovervollständigung für Kanäle an, wenn Sie anfangen, das Rufzeichen eines Repeaters einzugeben. Nach drei eingegebenen Zeichen wird eine Anfrage an repeaterbook.com geschickt, um die Informationen der passenden Repeater abzurufen. Diese Anfragen können einen kurzen Moment dauern. Die erhaltenen Ergebnisse werden lokal zwischengespeichert.&lt;/p&gt;&lt;p&gt;Eine drop-down Liste wird erscheinen, die es Ihnen erlaubt, einen Repeater auszuwählen. Wenn Sie einen Repeater ausgewählt haben, werden die RX &amp;amp; TX Frequenzen sowie die CTCSS Subtoneinstellungen ausgefüllt, insofern vorhanden.&lt;/p&gt;&lt;p align=&quot;right&quot;&gt;&lt;a href=&quot;#hide&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;ausblenden&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="49"/>
@@ -412,7 +412,7 @@
     <message>
         <location filename="../src/channeldialog.ui" line="57"/>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="76"/>
@@ -422,54 +422,54 @@
     <message>
         <location filename="../src/channeldialog.ui" line="83"/>
         <source>Rx Frequency</source>
-        <translation type="unfinished">RX Frequenz</translation>
+        <translation>RX Frequenz</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="100"/>
         <source>Tx Frequency</source>
-        <translation type="unfinished">TX Frequenz</translation>
+        <translation>TX Frequenz</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="117"/>
         <source>Tx Offset</source>
-        <translation type="unfinished">TX Ablage</translation>
+        <translation>TX Ablage</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="175"/>
         <source>Power</source>
-        <translation type="unfinished">Leistung</translation>
+        <translation>Leistung</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="191"/>
         <source>Max</source>
-        <translation type="unfinished">Maximum</translation>
+        <translation>Maximum</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="196"/>
         <source>High</source>
-        <translation type="unfinished">Hoch</translation>
+        <translation>Hoch</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="201"/>
         <source>Mid</source>
-        <translation type="unfinished">Mittel</translation>
+        <translation>Mittel</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="206"/>
         <source>Low</source>
-        <translation type="unfinished">Niedrig</translation>
+        <translation>Niedrig</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="211"/>
         <source>Min</source>
-        <translation type="unfinished">Minimum</translation>
+        <translation>Minimum</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="225"/>
         <location filename="../src/channeldialog.ui" line="268"/>
         <location filename="../src/channeldialog.ui" line="308"/>
         <source>Default</source>
-        <translation type="unfinished">Standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="234"/>
@@ -480,7 +480,7 @@
         <location filename="../src/channeldialog.ui" line="249"/>
         <location filename="../src/channeldialog.ui" line="292"/>
         <source>Off</source>
-        <translation type="unfinished">Aus</translation>
+        <translation>Aus</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="277"/>
@@ -490,7 +490,7 @@
     <message>
         <location filename="../src/channeldialog.ui" line="317"/>
         <source>Rx Only</source>
-        <translation type="unfinished">Nur RX</translation>
+        <translation>Nur RX</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.ui" line="334"/>
@@ -505,17 +505,17 @@
     <message>
         <location filename="../src/channeldialog.cc" line="25"/>
         <source>No offset</source>
-        <translation type="unfinished">Keine Ablage (simplex)</translation>
+        <translation>Keine Ablage (simplex)</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.cc" line="27"/>
         <source>Positive offset</source>
-        <translation type="unfinished">Positive Ablage</translation>
+        <translation>Positive Ablage</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.cc" line="29"/>
         <source>Negative offset</source>
-        <translation type="unfinished">Negative Ablage</translation>
+        <translation>Negative Ablage</translation>
     </message>
     <message>
         <location filename="../src/channeldialog.cc" line="50"/>
@@ -802,7 +802,7 @@
     <message>
         <location filename="../src/configitemwrapper.cc" line="486"/>
         <source>RX Group List</source>
-        <translation type="unfinished">Empfangsgruppe</translation>
+        <translation>Empfangsgruppe</translation>
     </message>
     <message>
         <location filename="../src/configitemwrapper.cc" line="487"/>
@@ -1097,7 +1097,7 @@
     <message>
         <location filename="../src/configobjecttypeselectiondialog.ui" line="26"/>
         <source>Select the class of object to create</source>
-        <translation type="unfinished">Wählen Sie die Klasse des Objektes aus, das Sie erzeugen wollen.</translation>
+        <translation>Wählen Sie die Klasse des Objektes aus, das Sie erzeugen wollen.</translation>
     </message>
 </context>
 <context>
@@ -1175,12 +1175,12 @@
     <message>
         <location filename="../src/contactlistview.ui" line="45"/>
         <source>Delete contact button</source>
-        <translation type="unfinished">Dieser Button löscht den ausgewählten Kontakt.</translation>
+        <translation>Dieser Button löscht den ausgewählten Kontakt.</translation>
     </message>
     <message>
         <location filename="../src/contactlistview.ui" line="35"/>
         <source>Add Contact</source>
-        <translation type="unfinished">Kontakt hinzufügen</translation>
+        <translation>Kontakt hinzufügen</translation>
     </message>
     <message>
         <location filename="../src/contactlistview.ui" line="48"/>
@@ -1275,12 +1275,12 @@
     <message>
         <location filename="../src/admitselect.cc" line="35"/>
         <source>Always</source>
-        <translation type="unfinished">Immer</translation>
+        <translation>Immer</translation>
     </message>
     <message>
         <location filename="../src/admitselect.cc" line="36"/>
         <source>Channel Free</source>
-        <translation type="unfinished">Kanal frei</translation>
+        <translation>Kanal frei</translation>
     </message>
     <message>
         <location filename="../src/admitselect.cc" line="37"/>
@@ -1318,17 +1318,17 @@
     <message>
         <location filename="../src/dmrchanneldialog.cc" line="48"/>
         <source>Tx Contact</source>
-        <translation type="unfinished">TX Kontakt</translation>
+        <translation>TX Kontakt</translation>
     </message>
     <message>
         <location filename="../src/dmrchanneldialog.cc" line="50"/>
         <source>APRS</source>
-        <translation type="unfinished">APRS</translation>
+        <translation>APRS</translation>
     </message>
     <message>
         <location filename="../src/dmrchanneldialog.cc" line="52"/>
         <source>Roaming zone</source>
-        <translation type="unfinished">Roamingzone</translation>
+        <translation>Roamingzone</translation>
     </message>
 </context>
 <context>
@@ -1425,7 +1425,7 @@
     <message>
         <location filename="../src/idselect.cc" line="9"/>
         <source>[Default]</source>
-        <translation type="unfinished">[Standard]</translation>
+        <translation>[Standard]</translation>
     </message>
 </context>
 <context>
@@ -1994,12 +1994,12 @@
     <message>
         <location filename="../src/admitselect.cc" line="9"/>
         <source>Always</source>
-        <translation type="unfinished">Immer</translation>
+        <translation>Immer</translation>
     </message>
     <message>
         <location filename="../src/admitselect.cc" line="10"/>
         <source>Channel Free</source>
-        <translation type="unfinished">Kanal frei</translation>
+        <translation>Kanal frei</translation>
     </message>
     <message>
         <location filename="../src/admitselect.cc" line="11"/>
@@ -2012,7 +2012,7 @@
     <message>
         <location filename="../src/fmchanneldialog.cc" line="34"/>
         <source>Squelch</source>
-        <translation type="unfinished">Rauschsperre</translation>
+        <translation>Rauschsperre</translation>
     </message>
     <message>
         <location filename="../src/fmchanneldialog.cc" line="36"/>
@@ -2022,22 +2022,22 @@
     <message>
         <location filename="../src/fmchanneldialog.cc" line="38"/>
         <source>Rx Tone</source>
-        <translation type="unfinished">RX Subton</translation>
+        <translation>RX Subton</translation>
     </message>
     <message>
         <location filename="../src/fmchanneldialog.cc" line="40"/>
         <source>Tx Tone</source>
-        <translation type="unfinished">TX Subton</translation>
+        <translation>TX Subton</translation>
     </message>
     <message>
         <location filename="../src/fmchanneldialog.cc" line="42"/>
         <source>Bandwidth</source>
-        <translation type="unfinished">Bandbreite</translation>
+        <translation>Bandbreite</translation>
     </message>
     <message>
         <location filename="../src/fmchanneldialog.cc" line="44"/>
         <source>APRS</source>
-        <translation type="unfinished">APRS</translation>
+        <translation>APRS</translation>
     </message>
 </context>
 <context>
@@ -2149,16 +2149,6 @@
         <translation>Standardmikrofonverstärkung</translation>
     </message>
     <message>
-        <location filename="../src/generalsettingsview.ui" line="110"/>
-        <source>Specifies the default (DMR) microphone amplifiction level.</source>
-        <translation>Legt die Standardmikrogfonverstärkung (für DMR) fest.</translation>
-    </message>
-    <message>
-        <location filename="../src/generalsettingsview.ui" line="123"/>
-        <source>FM Microphone Amplifiction</source>
-        <translation>FM Mikrofonverstärkung</translation>
-    </message>
-    <message>
         <location filename="../src/generalsettingsview.ui" line="136"/>
         <source>default</source>
         <extracomment>Special value indicating, that the global default mic gain should be used.</extracomment>
@@ -2190,7 +2180,7 @@
         <location filename="../src/generalsettingsview.ui" line="206"/>
         <source>Default</source>
         <extracomment>Label for a checkbox that disables a separate DMR squelch setting. The default squelch is then used.</extracomment>
-        <translation type="unfinished">Standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../src/generalsettingsview.ui" line="215"/>
@@ -2329,6 +2319,16 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
         <translation>Sprachsynthese</translation>
     </message>
     <message>
+        <location filename="../src/generalsettingsview.ui" line="110"/>
+        <source>Specifies the default (DMR) microphone amplification level.</source>
+        <translation>Gibt die Standardmikrofonverstärkung (DMR) an.</translation>
+    </message>
+    <message>
+        <location filename="../src/generalsettingsview.ui" line="123"/>
+        <source>FM Microphone Amplification</source>
+        <translation>FM Mikrofonverstärkung</translation>
+    </message>
+    <message>
         <location filename="../src/generalsettingsview.ui" line="617"/>
         <source>Power</source>
         <translation>Leistung</translation>
@@ -2385,32 +2385,32 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     <message>
         <location filename="../src/rxgrouplistdialog.ui" line="38"/>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <location filename="../src/rxgrouplistdialog.ui" line="65"/>
         <source>Add Contact</source>
-        <translation type="unfinished">Kontakt hinzufügen</translation>
+        <translation>Kontakt hinzufügen</translation>
     </message>
     <message>
         <location filename="../src/rxgrouplistdialog.ui" line="68"/>
         <source>Alt++</source>
-        <translation type="unfinished">Alt++</translation>
+        <translation>Alt++</translation>
     </message>
     <message>
         <location filename="../src/rxgrouplistdialog.ui" line="75"/>
         <source>Remove Contact</source>
-        <translation type="unfinished">Kontakt entfernen</translation>
+        <translation>Kontakt entfernen</translation>
     </message>
     <message>
         <location filename="../src/rxgrouplistdialog.ui" line="78"/>
         <source>Alt+-</source>
-        <translation type="unfinished">Alt+-</translation>
+        <translation>Alt+-</translation>
     </message>
     <message>
         <location filename="../src/rxgrouplistdialog.ui" line="88"/>
         <source>Extensions</source>
-        <translation type="unfinished">Erweiterungen</translation>
+        <translation>Erweiterungen</translation>
     </message>
 </context>
 <context>
@@ -2535,7 +2535,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     <message>
         <location filename="../src/m17contactdialog.ui" line="30"/>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <location filename="../src/m17contactdialog.ui" line="37"/>
@@ -2555,7 +2555,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     <message>
         <location filename="../src/m17contactdialog.ui" line="58"/>
         <source>Ring</source>
-        <translation type="unfinished">Klingelton</translation>
+        <translation>Klingelton</translation>
     </message>
     <message>
         <location filename="../src/m17contactdialog.ui" line="68"/>
@@ -2570,7 +2570,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     <message>
         <location filename="../src/m17contactdialog.ui" line="86"/>
         <source>Extensions</source>
-        <translation type="unfinished">Erweiterungen</translation>
+        <translation>Erweiterungen</translation>
     </message>
     <message>
         <location filename="../src/m17contactdialog.cc" line="49"/>
@@ -2736,7 +2736,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="280"/>
-        <location filename="../src/mainwindow.cc" line="124"/>
+        <location filename="../src/mainwindow.cc" line="101"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
@@ -2826,112 +2826,72 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
         <translation>Schreibt die Bahnelemente und Transponderinformationen auf das angeschlossene Gerät.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="70"/>
-        <source>Cannot update callsign DB: %1</source>
-        <translation>Kann Rufzeichendatenbank nicht aktualisieren: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cc" line="73"/>
-        <source>Callsign database updated &amp; loaded.</source>
-        <translation>Rufzeichendatenbank aktualisiert &amp; geladen.</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cc" line="77"/>
-        <source>Download call-sign DB ... %1%</source>
-        <translation>Rufeichendatenbank herunterladen … %1%</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cc" line="79"/>
-        <source>Download call-sign DB ... (%1MB)</source>
-        <translation>Rufeichendatenbank herunterladen … (%1MB)</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cc" line="84"/>
-        <source>Cannot update talkgroup DB: %1</source>
-        <translation>Kann Sprechgruppendatenbank nicht aktualisieren: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cc" line="87"/>
-        <source>Talkgroup database updated &amp; loaded.</source>
-        <translation>Sprechgruppendatenbank aktualisiert &amp; geladen.</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cc" line="91"/>
-        <source>Download talkgroup DB ... %1%</source>
-        <translation>Sprechgruppendatenbank herunterladen … %1%</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cc" line="93"/>
-        <source>Download talkgroup DB ... (%1MB)</source>
-        <translation>Sprechgruppendatenbank herunterladen … (%1 MB)</translation>
-    </message>
-    <message>
-        <location filename="../src/mainwindow.cc" line="99"/>
+        <location filename="../src/mainwindow.cc" line="76"/>
         <source>Cannot update orbital elements: %1</source>
         <translation>Kann Orbitalelemente nicht aktualisieren: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="102"/>
+        <location filename="../src/mainwindow.cc" line="79"/>
         <source>Orbital elements updated &amp; loaded.</source>
         <translation>Orbitalelemente aktualisiert &amp; geladen.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="128"/>
+        <location filename="../src/mainwindow.cc" line="105"/>
         <source>Radio IDs</source>
         <translation>Radio IDs</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="130"/>
+        <location filename="../src/mainwindow.cc" line="107"/>
         <source>Contacts</source>
         <translation>Kontakte</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="132"/>
+        <location filename="../src/mainwindow.cc" line="109"/>
         <source>Group Lists</source>
         <translation>Empfangsgruppen</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="134"/>
+        <location filename="../src/mainwindow.cc" line="111"/>
         <source>Channels</source>
         <translation>Kanäle</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="136"/>
+        <location filename="../src/mainwindow.cc" line="113"/>
         <source>Zones</source>
         <translation>Zonen</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="138"/>
+        <location filename="../src/mainwindow.cc" line="115"/>
         <source>Scan Lists</source>
         <translation>Scanlisten</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="140"/>
+        <location filename="../src/mainwindow.cc" line="117"/>
         <source>GPS/APRS</source>
         <translation>GPS/APRS</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="142"/>
+        <location filename="../src/mainwindow.cc" line="119"/>
         <source>Roaming Channels</source>
         <translation>Roamingkanäle</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="145"/>
+        <location filename="../src/mainwindow.cc" line="122"/>
         <source>Roaming Zones</source>
         <translation>Roamingzonen</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="149"/>
+        <location filename="../src/mainwindow.cc" line="126"/>
         <source>Extensions</source>
         <translation>Erweiterungen</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="162"/>
+        <location filename="../src/mainwindow.cc" line="139"/>
         <source>Unsaved changes to codeplug.</source>
         <translation>Nicht gespeicherte Änderungen am Codeplug.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cc" line="163"/>
+        <location filename="../src/mainwindow.cc" line="140"/>
         <source>There are unsaved changes to the current codeplug. These changes are lost if you proceed.</source>
         <translation>Es gibt nicht gespeicherte Änderungen am Codeplug. Diese gehen verloren, wenn Sie fortfahren.</translation>
     </message>
@@ -3349,7 +3309,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     <message>
         <location filename="../src/releasenotes.cc" line="59"/>
         <source>qDMR was updated to version %1</source>
-        <translation type="unfinished">Eine neue Version %1 von qdmr wurde freigegeben.</translation>
+        <translation>Eine neue Version %1 von qdmr wurde freigegeben.</translation>
     </message>
 </context>
 <context>
@@ -3674,7 +3634,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     <message>
         <location filename="../src/roamingzonedialog.cc" line="126"/>
         <source>[Default]</source>
-        <translation type="unfinished">[Standard]</translation>
+        <translation>[Standard]</translation>
     </message>
 </context>
 <context>
@@ -3714,6 +3674,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     <message>
         <location filename="../src/satellitetransponderdialog.ui" line="20"/>
         <source>Satellite</source>
+        <extracomment>Group box title.</extracomment>
         <translation>Satellit</translation>
     </message>
     <message>
@@ -3728,40 +3689,60 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     </message>
     <message>
         <location filename="../src/satellitetransponderdialog.ui" line="61"/>
-        <location filename="../src/satellitetransponderdialog.ui" line="134"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="145"/>
         <source>Uplink Frequency</source>
         <translation>Uplinkfrequenz</translation>
     </message>
     <message>
         <location filename="../src/satellitetransponderdialog.ui" line="71"/>
-        <location filename="../src/satellitetransponderdialog.ui" line="150"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="161"/>
         <source>Uplink Tone</source>
+        <extracomment>Label for a widget setting the sub-tone for the satellite uplink.</extracomment>
         <translation>Uplinksubton</translation>
     </message>
     <message>
-        <location filename="../src/satellitetransponderdialog.ui" line="87"/>
-        <location filename="../src/satellitetransponderdialog.ui" line="172"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="81"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="142"/>
+        <source>Select or edit the uplink frequency.</source>
+        <translation>Uplinkfrequenz auswählen oder eintragen.</translation>
+    </message>
+    <message>
+        <location filename="../src/satellitetransponderdialog.ui" line="91"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="186"/>
         <source>Downlink Frequency</source>
         <translation>Downlinkfrequenz</translation>
     </message>
     <message>
-        <location filename="../src/satellitetransponderdialog.ui" line="97"/>
-        <location filename="../src/satellitetransponderdialog.ui" line="188"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="101"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="202"/>
         <source>Downlink Tone</source>
+        <extracomment>Label for a widget setting the sub-tone for the satellite uplink.</extracomment>
         <translation>Downlinksubton</translation>
     </message>
     <message>
-        <location filename="../src/satellitetransponderdialog.ui" line="122"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="111"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="183"/>
+        <source>Select or edit the downlink frequency.</source>
+        <translation>Downlinkfrequenz auswählen oder eintragen.</translation>
+    </message>
+    <message>
+        <location filename="../src/satellitetransponderdialog.ui" line="130"/>
         <source>APRS Transponder</source>
         <translation>APRS-Transponder</translation>
     </message>
     <message>
-        <location filename="../src/satellitetransponderdialog.ui" line="213"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="227"/>
         <source>Beacon</source>
+        <extracomment>Group box title.</extracomment>
         <translation>Funkbake</translation>
     </message>
     <message>
-        <location filename="../src/satellitetransponderdialog.ui" line="225"/>
+        <location filename="../src/satellitetransponderdialog.ui" line="239"/>
+        <source>Select or edit the beacon frequency.</source>
+        <translation>Beaconfrequenz auswählen oder eintragen.</translation>
+    </message>
+    <message>
+        <location filename="../src/satellitetransponderdialog.ui" line="242"/>
         <source>Beacon Frequency</source>
         <translation>Bakenfrequenz</translation>
     </message>
@@ -4169,7 +4150,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     <message>
         <location filename="../src/squelchedit.ui" line="32"/>
         <source>Open</source>
-        <translation type="unfinished">Offen</translation>
+        <translation>Offen</translation>
     </message>
     <message>
         <location filename="../src/squelchedit.ui" line="45"/>
@@ -4179,7 +4160,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
     <message>
         <location filename="../src/squelchedit.ui" line="48"/>
         <source>Default</source>
-        <translation type="unfinished">Standard</translation>
+        <translation>Standard</translation>
     </message>
 </context>
 <context>
@@ -4198,7 +4179,7 @@ Label for a checkbox enabling the call-reset tone.</extracomment>
 <context>
     <name>TransponderFrequencyEditor</name>
     <message>
-        <location filename="../src/transponderfrequencydelegate.cc" line="28"/>
+        <location filename="../src/transponderfrequencydelegate.cc" line="35"/>
         <source>None</source>
         <translation>Kein</translation>
     </message>
