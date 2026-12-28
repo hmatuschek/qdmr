@@ -187,7 +187,16 @@ D868UVETest::testSMSTemplates() {
           .arg(err.format()).toStdString().c_str());
   }
 
-  // For now, messages are not encoded
+  // Message list is a singly linked list: byte 2 = next index (0xff = end), byte 3 = own index.
+  const unsigned char *list = codeplug.data(0x01640000);
+  QCOMPARE(list[0x00+2], 1); QCOMPARE(list[0x00+3], 0);
+  QCOMPARE(list[0x10+2], 0xff); QCOMPARE(list[0x10+3], 1);
+  // Bytemap: 0x00 for used, 0xff for unused flags (first 100 bytes), 0x00 padding.
+  const unsigned char *bytemap = codeplug.data(0x01640800);
+  QCOMPARE(bytemap[0], 0x00); QCOMPARE(bytemap[1], 0x00);
+  QCOMPARE(bytemap[2], 0xff); QCOMPARE(bytemap[99], 0xff);
+  QCOMPARE(bytemap[100], 0x00); QCOMPARE(bytemap[0x8f], 0x00);
+
   QCOMPARE(decoded.smsExtension()->smsTemplates()->count(), 2);
   //QCOMPARE_NE(decoded.smsExtension()->smsTemplates()->message(0)->name(), "SMS0");
   QCOMPARE(decoded.smsExtension()->smsTemplates()->message(0)->message(), "ABC");
