@@ -650,7 +650,8 @@ HD1Codeplug::ContactElement::ContactElement(uint8_t *ptr)
 
 bool
 HD1Codeplug::ContactElement::isValid() const {
-  return Element::isValid() && (! allBytes(_data, size(), 0xff));
+  // A slot with an erased call type holds no contact, even if other bytes in it are set.
+  return Element::isValid() && (0xff != getUInt8(Offset::type()));
 }
 
 void
@@ -767,7 +768,9 @@ HD1Codeplug::ContactBankElement::encode(Context &ctx, const ErrorStack &err) {
   for (unsigned int i=0; i<Limit::contacts(); i++) {
     ContactElement el = contact(i);
     if (! ctx.has<DMRContact>(i)) {
-      memset(_data + i*ContactElement::size(), 0xff, ContactElement::size());
+      // Slots that held no contact stay as read: the radio may keep other data there.
+      if (el.isValid())
+        memset(_data + i*ContactElement::size(), 0xff, ContactElement::size());
       continue;
     }
     DMRContact *c = ctx.get<DMRContact>(i);

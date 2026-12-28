@@ -63,6 +63,23 @@ HD1Test::testBasicConfigReencoding() {
 }
 
 void
+HD1Test::testErasedContactSlot() {
+  // Seen on firmware 2.4.0-GPS: slot 998 is all 0xff except for one byte.
+  ErrorStack err;
+  HD1Codeplug codeplug;
+  QVERIFY(codeplug.encode(&_basicConfig, Codeplug::Flags(), err));
+  uint8_t *slot = codeplug.bankData(HD1Interface::Bulk, 0x1b84*0x400)
+      + 997*HD1Codeplug::ContactElement::size();
+  slot[0x38] = 0xc0;
+  Config config;
+  QVERIFY2(codeplug.decode(&config, err), err.format().toStdString().c_str());
+  QCOMPARE(config.contacts()->count(), _basicConfig.contacts()->count());
+  // Written back as read.
+  QVERIFY(codeplug.encode(&config, Codeplug::Flags(), err));
+  QCOMPARE(slot[0x38], uint8_t(0xc0));
+}
+
+void
 HD1Test::testPostProcessingOfEmptyCodeplug() {
   Config config;
   HD1Codeplug codeplug;
