@@ -8,6 +8,8 @@
 #include "contact.hh"
 #include <QGeoCoordinate>
 
+#include "codeplug.hh"
+
 class RadioSettings;
 
 
@@ -1830,6 +1832,16 @@ public:
 
     /** The size of the element. */
     static constexpr unsigned int size() { return 0x0090; }
+
+    /** Clears the byte map, disables all messages. The padding after the flags is set to 0x00. */
+    void clear() override;
+
+  public:
+    /** Some limits. */
+    struct Limit: Element::Limit {
+      /** Maximum number of messages. */
+      static constexpr unsigned int numMessages() { return 100; }
+    };
   };
 
   /** Represents base class of a analog quick call entry for all AnyTone codeplugs.
