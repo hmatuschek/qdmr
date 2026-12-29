@@ -152,7 +152,7 @@ D578UVTest::testMicGain() {
   Config copy, config; config.copy(_basicConfig);
   config.settings()->audio()->setMicGain(Level::fromValue(9));
   encodeDecode(config, copy);
-  QCOMPARE(copy.settings()->audio()->micGain(), Level::fromValue(9));
+  QCOMPARE(copy.settings()->audio()->micGain(), Level::fromValue(10));
   QVERIFY(copy.settings()->anytoneExtension());
   // FM mic gain enabled only if it differs from DMR gain
   QVERIFY(! copy.settings()->audio()->fmMicGainEnabled());

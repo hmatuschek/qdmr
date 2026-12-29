@@ -193,6 +193,17 @@ UtilsTest::testLevel() {
       QCOMPARE(lp.value(), l.value());
     }
   }
+
+  QList<QPair<unsigned int,unsigned int>> pairs = {
+    {1,1}, {2,1}, {3,3}, {4,3}, {5,5}, {6,5},
+    {7,8}, {8,8}, {9,10}, {10,10}
+  };
+  for (auto pair: pairs) {
+    Level o = Level::fromValue(pair.first);
+    auto intermediate = o.mapTo({0,4});
+    Level l = Level::fromValue(intermediate, {0,4});
+    QCOMPARE(l.value(), pair.second);
+  }
 }
 
 QTEST_GUILESS_MAIN(UtilsTest)

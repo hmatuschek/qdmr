@@ -71,7 +71,7 @@ D878UVTest::testAnalogMicGain() {
   Config config;
   encodeDecode(_micGainConfig, config);
   QVERIFY(config.settings()->audio()->fmMicGainEnabled());
-  QCOMPARE(config.settings()->audio()->fmMicGain(), Level::fromValue(6));
+  QCOMPARE(config.settings()->audio()->fmMicGain(), Level::fromValue(5));
 }
 
 void

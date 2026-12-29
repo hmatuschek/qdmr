@@ -110,7 +110,7 @@ public:
            * we may require, that mapping any value from range A -> B and then back from B -> A,
            * the value may not change. This can be done by choosing the closest integer value. */
           T myD = max-min, oD = other.max-other.min;
-          return std::round(static_cast<double>((limit(value)-min)*oD)/myD) + other.min;
+          return std::rint(static_cast<double>((limit(value)-min)*oD)/myD) + other.min;
         }
       };
     };
