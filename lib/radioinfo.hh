@@ -40,12 +40,12 @@ public:
     D578UVII = D578UV,
     D168UV,
     // Anytone second generation, appended to keep the values above
-    D890UV
+    D890UV,
     // Baofeng/BTECH
     DM1701, RT84 = DM1701,
     DR1801UV,
     DM32UV,
-    RT4D
+    RT4D,
   };
 
 public:
