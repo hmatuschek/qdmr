@@ -518,6 +518,8 @@ Application::downloadCodeplug() {
     return;
   }
 
+  connect(radio, &Radio::downloadFinished, this, &Application::onCodeplugDownloaded);
+  connect(radio, &Radio::downloadError, this, &Application::onCodeplugDownloadError);
 
 
   TransferFlags flags; flags.setBlocking(false);
@@ -587,8 +589,8 @@ Application::uploadCodeplug() {
     return;
   }
 
-  connect(radio, SIGNAL(uploadError(Radio *)), this, SLOT(onCodeplugUploadError(Radio *)));
-  connect(radio, SIGNAL(uploadComplete(Radio *)), this, SLOT(onCodeplugUploaded(Radio *)));
+  connect(radio, &Radio::uploadError, this, &Application::onCodeplugUploadError);
+  connect(radio, &Radio::uploadComplete, this, &Application::onCodeplugUploaded);
 
   ErrorStack err;
   Config *intermediate = radio->codeplug().preprocess(_config, err);
@@ -671,8 +673,8 @@ Application::uploadCallsignDB() {
     css.setCountLimit(settings.maxCallSignDBEntries());
   }
 
-  connect(radio, SIGNAL(uploadError(Radio *)), this, SLOT(onCodeplugUploadError(Radio *)));
-  connect(radio, SIGNAL(uploadComplete(Radio *)), this, SLOT(onCodeplugUploaded(Radio *)));
+  connect(radio, &Radio::uploadError, this, &Application::onCodeplugUploadError);
+  connect(radio, &Radio::uploadComplete, this, &Application::onCodeplugUploaded);
 
   ErrorStack err;
   css.setBlocking(false);
@@ -720,8 +722,8 @@ Application::uploadSatellites() {
   TransferFlags flags;
   flags.setUpdateDeviceClock(settings.updateDeviceClock());
 
-  connect(radio, SIGNAL(uploadError(Radio *)), this, SLOT(onCodeplugUploadError(Radio *)));
-  connect(radio, SIGNAL(uploadComplete(Radio *)), this, SLOT(onCodeplugUploaded(Radio *)));
+  connect(radio, &Radio::uploadError, this, &Application::onCodeplugUploadError);
+  connect(radio, &Radio::uploadComplete, this, &Application::onCodeplugUploaded);
 
   ErrorStack err;  
   flags.setBlocking(false);
