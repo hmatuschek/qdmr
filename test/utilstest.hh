@@ -23,6 +23,7 @@ private slots:
   void testLocator();
   void testEndianess();
   void testFrequencyNearestMap();
+  void testLevelRangeMap();
   void testLevel();
 };
 

@@ -783,7 +783,7 @@ RadioLimitObjRef::verify(const ConfigItem *item, const QMetaProperty &prop, Radi
       return true;
 
     auto &msg = context.newMessage(RadioLimitIssue::Warning);
-    msg << "Property '" << prop.name() << "' must refer to an instances of "
+    msg << "Property '" << prop.name() << "' must refer to an instance of "
         << QStringList(_types.begin(), _types.end()).join(", ") << ".";
 
     return true;
@@ -791,7 +791,7 @@ RadioLimitObjRef::verify(const ConfigItem *item, const QMetaProperty &prop, Radi
 
   if (! validType(ref->as<ConfigObject>()->metaObject())) {
     auto &msg = context.newMessage(RadioLimitIssue::Critical);
-    msg << "Property '" << prop.name() << "' must refer to an instances of "
+    msg << "Property '" << prop.name() << "' must refer to an instance of "
         << QStringList(_types.begin(), _types.end()).join(", ") << ".";
     return false;
   }
@@ -1131,7 +1131,7 @@ bool
 RadioLimits::verifyConfig(const Config *config, RadioLimitContext &context) const {
   if (_betaWarning) {
     auto &msg = context.newMessage(RadioLimitIssue::Warning);
-    msg = tr("The support for this radio is still under development. Some features may sill be "
+    msg = tr("The support for this radio is still under development. Some features may still be "
              "missing or are not well tested.");
   }
 

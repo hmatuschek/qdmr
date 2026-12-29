@@ -711,7 +711,8 @@ public:
     static constexpr unsigned int numChannelsPerZone()  { return 250; }   ///< Max number of channels per zone.
     static constexpr unsigned int zoneNameLength()      { return 16; }    ///< Max zone name length.
     static constexpr unsigned int dmrAPRSSystems()      { return 8; }     ///< Max number of DMR APRS systems.
-    static constexpr unsigned int numMessages()         { return 100; }   ///< Max number of preset SMS.
+    /** Max number of preset SMS implicitly defined though the limits of the byte map. */
+    static constexpr unsigned int numMessages()         { return MessageBytemapElement::Limit::numMessages(); }
     static constexpr unsigned int numMessagePerBank()   { return 8; }     ///< Max number of SMS per bank.
     static constexpr unsigned int numTwoToneIDs()       { return 24; }    ///< Max number of two-tone IDs.
     static constexpr unsigned int numTwoToneFunctions() { return 16; }    ///< Max number of two-tone functions.

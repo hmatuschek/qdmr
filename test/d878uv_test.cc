@@ -593,7 +593,10 @@ void
 D878UVTest::testMicGain() {
   ErrorStack err;
   Config copy, config; config.copy(_basicConfig);
-  QList<QPair<unsigned int,unsigned int>> pairs = {{1,1}, {2,1}, {3,3}, {4,3}, {5,5}, {6,5}, {7,7}, {8,7}, {9,9}, {10,9}};
+  QList<QPair<unsigned int,unsigned int>> pairs = {
+    {1,1}, {2,1}, {3,3}, {4,3}, {5,5}, {6,5},
+    {7,8}, {8,8}, {9,10}, {10,10}
+  };
   for (auto pair: pairs) {
     config.settings()->audio()->setMicGain(Level::fromValue(pair.first));
     encodeDecode(config, copy);

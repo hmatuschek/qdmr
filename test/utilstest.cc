@@ -2,6 +2,8 @@
 
 #include "chirpformat.hh"
 #include "config.hh"
+#include "ranges.hh"
+
 #include "frequency.hh"
 #include "ranges.hh"
 #include "utils.hh"
@@ -166,6 +168,14 @@ UtilsTest::testFrequencyNearestMap() {
 
 
 void
+UtilsTest::testLevelRangeMap() {
+  Level value = Level::fromValue(3); // by default the range of level is [1,10] and has 0 as a special value.
+  unsigned int mapped = value.mapTo({1,24});
+  QCOMPARE(value.value(), Level::fromValue(mapped, {1,24}).value());
+}
+
+
+void
 UtilsTest::testLevel() {
   // Levels are values from L=[1,10] including off (0) and invalid (infinite). They might be encoded
   // by a smaller or larger value range (e.g. l=[0,4]). Obviously, we may not conserve the actual
@@ -180,8 +190,19 @@ UtilsTest::testLevel() {
       Level o = Level::fromValue(i);
       Level l  = Level::fromValue(o.mapTo(range), range);
       Level lp = Level::fromValue(l.mapTo(range), range);
-      QCOMPARE(lp.value(),l.value());
+      QCOMPARE(lp.value(), l.value());
     }
+  }
+
+  QList<QPair<unsigned int,unsigned int>> pairs = {
+    {1,1}, {2,1}, {3,3}, {4,3}, {5,5}, {6,5},
+    {7,8}, {8,8}, {9,10}, {10,10}
+  };
+  for (auto pair: pairs) {
+    Level o = Level::fromValue(pair.first);
+    auto intermediate = o.mapTo({0,4});
+    Level l = Level::fromValue(intermediate, {0,4});
+    QCOMPARE(l.value(), pair.second);
   }
 }
 

@@ -108,14 +108,16 @@ public:
           return std::min(max, std::max(min, value));
         }
         /** Checks if value is in range. */
-        inline bool in(const T &value) const {
+        bool in(const T &value) const {
           return (value <= max) && (value >= min);
         }
         /** Maps a value from this range to the given range. */
-        inline T mapTo(const Range<T> &other, const T &value) const {
-          T myD = max-min + (std::is_integral<T>() ? 1 : 0),
-            oD = other.max-other.min + (std::is_integral<T>() ? 1 : 0);
-          return ((limit(value)-min)*oD)/myD + other.min;
+        T mapTo(const Range<T> &other, const T &value) const {
+          /* There are no means to map values between ranges consistently in all cases. However,
+           * we may require, that mapping any value from range A -> B and then back from B -> A,
+           * the value may not change. This can be done by choosing the closest integer value. */
+          T myD = max-min, oD = other.max-other.min;
+          return std::rint(static_cast<double>((limit(value)-min)*oD)/myD) + other.min;
         }
       };
     };
@@ -258,8 +260,17 @@ public:
     void setBCD4_be(unsigned offset, uint16_t value);
     /** Reads a 4-digit (2-byte/16bit) BDC value in little-endian at the given byte-offset. */
     uint16_t getBCD4_le(unsigned offset) const;
-    /** Stores a 4-digit (1-byte/16bit) BDC value in little-endian at the given byte-offset. */
+    /** Stores a 4-digit (2-byte/16bit) BDC value in little-endian at the given byte-offset. */
     void setBCD4_le(unsigned offset, uint16_t value);
+
+    /** Reads a 6-digit (3-byte/24bit) BCD value in big-endian at the given byte-offset. */
+    uint32_t getBCD6_be(unsigned offset) const;
+    /** Stores a 6-digit (3-byte/24bit) BDC value in big-endian at the given byte-offset. */
+    void setBCD6_be(unsigned offset, uint32_t value);
+    /** Reads a 6-digit (3-byte/24bit) BDC value in little-endian at the given byte-offset. */
+    uint32_t getBCD6_le(unsigned offset) const;
+    /** Stores a 6-digit (3-byte/24bit) BDC value in little-endian at the given byte-offset. */
+    void setBCD6_le(unsigned offset, uint32_t value);
 
     /** Reads a 8-digit (4-byte/32bit) BDC value in big-endian at the given byte-offset. */
     uint32_t getBCD8_be(unsigned offset) const;
