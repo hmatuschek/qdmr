@@ -3,6 +3,7 @@
 
 #include "usbserial.hh"
 #include <QDateTime>
+#include <QElapsedTimer>
 
 /** Implements the serial programming protocol of the Ailunce HD1.
  *
@@ -37,6 +38,8 @@
  *   before writing; this interface does the same.
  * - Every session ends with the ASCII string @c END. The radio then reboots and prints a
  *   boot banner, which is discarded.
+ * - With voice prompts enabled, a write started right after that reboot makes the radio reset a few
+ *   seconds later, in the middle of the write. A write therefore starts 10 s after the banner.
  *
  * @ingroup hd1 */
 class HD1Interface: public USBSerial
@@ -103,6 +106,8 @@ protected:
   bool _ready;
   /** Number of write frames sent in the current write session (selects the progress byte). */
   unsigned int _writeCount;
+  /** Runs since the last reboot by @c reboot(); invalid before the first one. */
+  QElapsedTimer _sinceReboot;
   /** Time for the next timestamp frame; invalid means now. */
   QDateTime _timestamp;
 };

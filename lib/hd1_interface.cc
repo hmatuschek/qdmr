@@ -9,6 +9,8 @@ static constexpr uint8_t CMD_INFO    = 0x0d;
 static constexpr uint8_t CMD_SMALL   = 0x0f;
 static constexpr uint8_t CMD_BULK    = 0x31;
 static constexpr int HEADER_LEN      = 10;
+/* Time between the reboot at the end of a session and the next write, in ms. */
+static constexpr int WRITE_SETTLE_MS = 10000;
 
 /* The progress byte (b4) of each frame of a full write, as the manufacturer's software (HD1 CPS
  * V3.05) sends it: its progress bar, computed from two form properties. Taken from a serial
@@ -148,6 +150,13 @@ HD1Interface::read_finish(const ErrorStack &err) {
 bool
 HD1Interface::write_start(uint32_t bank, uint32_t addr, const ErrorStack &err) {
   Q_UNUSED(bank); Q_UNUSED(addr);
+  // With voice prompts enabled, the radio resets during a write that follows its reboot too soon,
+  // although it already answers.
+  if (_sinceReboot.isValid()) {
+    qint64 left = WRITE_SETTLE_MS - _sinceReboot.elapsed();
+    if (left > 0)
+      QThread::msleep(left);
+  }
   if (! waitReady(err))
     return false;
 
@@ -218,6 +227,7 @@ HD1Interface::reboot(const ErrorStack &err) {
   waitForBytesWritten(1000);
   // The radio reboots and prints its boot banner.
   drain(1000, 10000);
+  _sinceReboot.start();
   _ready = false;
   return true;
 }
