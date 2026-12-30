@@ -59,6 +59,12 @@ class RadioTransferTaskProgress: public TaskProgress
 
 public:
   RadioTransferTaskProgress(const QString &label, Radio *radio, QObject *parent = nullptr);
+
+protected slots:
+  void readCompleted(Radio *radio);
+  void readFailed(Radio *radio);
+  void writeCompleted(Radio *radio);
+  void writeFailed(Radio *radio);
 };
 
 #endif //QDMR_TASK_PROGRESS_HH
