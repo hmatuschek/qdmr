@@ -80,6 +80,34 @@ HD1Test::testErasedContactSlot() {
 }
 
 void
+HD1Test::testContactBitmap() {
+  // The radio does not offer a contact as TX contact unless its bit is cleared.
+  ErrorStack err;
+  HD1Codeplug codeplug;
+  QVERIFY(codeplug.encode(&_basicConfig, Codeplug::Flags(), err));
+  const uint8_t *bitmap = codeplug.bankData(HD1Interface::Bulk, 0x6f2940);
+  QVERIFY(bitmap);
+  auto marked = [bitmap](int i) { return 0 == (bitmap[i/8] & (1 << (i%8))); };
+  Config config;
+  QVERIFY(codeplug.decode(&config, err));
+  int count = config.contacts()->count();
+  QVERIFY(count > 1);
+  for (int i=0; i<1000; i++)
+    QCOMPARE(marked(i), i < count);
+  // An added contact is marked.
+  config.contacts()->add(new DMRContact(DMRContact::GroupCall, "Added", 9999001));
+  QVERIFY(codeplug.encode(&config, Codeplug::Flags(), err));
+  for (int i=0; i<1000; i++)
+    QCOMPARE(marked(i), i < count+1);
+  // The bits of removed contacts are set again.
+  config.contacts()->del(config.contacts()->contact(count));
+  config.contacts()->del(config.contacts()->contact(count-1));
+  QVERIFY(codeplug.encode(&config, Codeplug::Flags(), err));
+  for (int i=0; i<1000; i++)
+    QCOMPARE(marked(i), i < count-1);
+}
+
+void
 HD1Test::testPostProcessingOfEmptyCodeplug() {
   Config config;
   HD1Codeplug codeplug;

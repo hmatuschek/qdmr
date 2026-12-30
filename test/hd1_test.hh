@@ -15,6 +15,7 @@ private slots:
   void testBasicConfigDecoding();
   void testBasicConfigReencoding();
   void testErasedContactSlot();
+  void testContactBitmap();
   void testPostProcessingOfEmptyCodeplug();
   /** A channel's member list is the members of its RX group list. */
   void testGroupListMembers();

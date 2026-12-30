@@ -32,6 +32,7 @@ class DMRRadioID;
  *  <tr><td>0x0f</td><td>0x2950</td><td>0x60</td><td>General settings, see @c GeneralSettingsElement</td></tr>
  *  <tr><td>0x0f</td><td>0x4000</td><td>32 × 0x14</td><td>Radio IDs, see @c RadioIdElement</td></tr>
  *  <tr><td>0x31</td><td>0x1b84 × 0x400</td><td>1000 × 0x48</td><td>Priority contacts, see @c ContactElement</td></tr>
+ *  <tr><td>0x31</td><td>0x1bca × 0x400 + 0x140</td><td>125</td><td>Contact usage bitmap, see @c ContactBitmapElement</td></tr>
  *  <tr><td>0x31</td><td>0x1bcc × 0x400</td><td>3000 × 0xb0</td><td>Channels, see @c ChannelElement</td></tr>
  *  <tr><td>0x31</td><td>0x21d8 × 0x400</td><td>250 × 0x8e</td><td>RX group lists, see @c GroupListElement</td></tr>
  *  <tr><td>0x31</td><td>0x2200 × 0x400</td><td>250 × 0x91</td><td>Zones, see @c ZoneElement</td></tr>
@@ -60,6 +61,10 @@ class DMRRadioID;
  * The channel usage bitmap must match the channel table: the manufacturer's software hides a
  * channel whose bit is set and erases it on its next write. Encoding sets it, and the scan
  * bitmap, from the channels.
+ *
+ * The contact usage bitmap must match the contact table as well: the radio does not offer a
+ * contact whose bit is set as TX contact. The manufacturer's HD1 software (v3.05) writes this
+ * bitmap 0xa0 bytes too low, into contact slot 998, and leaves the real one unchanged.
  *
  * @ingroup hd1 */
 class HD1Codeplug : public Codeplug
@@ -622,6 +627,17 @@ public:
     static constexpr unsigned int size() { return (ChannelBankElement::Limit::channels()+7)/8; }
   };
 
+  /** The contact usage bitmap at @c 0x31 @c 0x6f2940, behind the contact table: bit n (LSB
+   * first) is cleared when priority contact n+1 exists. */
+  class ContactBitmapElement: public InvertedBitmapElement
+  {
+  public:
+    /** Constructor. */
+    explicit ContactBitmapElement(uint8_t *ptr);
+    /** Size of the bitmap. */
+    static constexpr unsigned int size() { return (ContactBankElement::Limit::contacts()+7)/8; }
+  };
+
   /** The general settings at @c 0x0f @c 0x2950, 0x60 bytes. Only squelch (0x20, 0–9) and voice
    * prompts (0x21 bit 5) are mapped to qdmr settings; the passwords at 0x00/0x06 and everything
    * else are kept. */
@@ -669,6 +685,7 @@ public:
     static constexpr uint32_t generalSettings() { return 0x2950; }          // bank 0x0f
     static constexpr uint32_t radioIds() { return 0x4000; }                 // bank 0x0f
     static constexpr uint32_t contacts() { return 0x1b84*0x400; }           // bank 0x31
+    static constexpr uint32_t contactBitmap() { return 0x1bca*0x400+0x140; } // bank 0x31
     static constexpr uint32_t channels() { return 0x1bcc*0x400; }           // bank 0x31
     static constexpr uint32_t groupLists() { return 0x21d8*0x400; }         // bank 0x31
     static constexpr uint32_t zones() { return 0x2200*0x400; }              // bank 0x31

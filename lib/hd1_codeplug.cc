@@ -1207,6 +1207,16 @@ HD1Codeplug::ScanBitmapElement::ScanBitmapElement(uint8_t *ptr)
 
 
 /* ********************************************************************************************* *
+ * Implementation of HD1Codeplug::ContactBitmapElement
+ * ********************************************************************************************* */
+HD1Codeplug::ContactBitmapElement::ContactBitmapElement(uint8_t *ptr)
+  : InvertedBitmapElement(ptr, size())
+{
+  // pass...
+}
+
+
+/* ********************************************************************************************* *
  * Implementation of HD1Codeplug::GeneralSettingsElement
  * ********************************************************************************************* */
 HD1Codeplug::GeneralSettingsElement::GeneralSettingsElement(uint8_t *ptr, size_t size)
@@ -1474,10 +1484,16 @@ HD1Codeplug::encodeElements(Context &ctx, const ErrorStack &err) {
     return false;
   }
 
-  if (! ContactBankElement(bankData(HD1Interface::Bulk, Offset::contacts())).encode(ctx, err)) {
+  ContactBankElement contacts(bankData(HD1Interface::Bulk, Offset::contacts()));
+  if (! contacts.encode(ctx, err)) {
     errMsg(err) << "Cannot encode contacts.";
     return false;
   }
+
+  // Without its usage bit, the radio does not offer a contact as TX contact.
+  ContactBitmapElement usedContacts(bankData(HD1Interface::Bulk, Offset::contactBitmap()));
+  for (unsigned int i=0; i<ContactBankElement::Limit::contacts(); i++)
+    usedContacts.setEncoded(i, contacts.contact(i).isValid());
 
   if (! GroupListBankElement(bankData(HD1Interface::Bulk, Offset::groupLists())).encode(ctx, err)) {
     errMsg(err) << "Cannot encode group lists.";
