@@ -24,6 +24,7 @@ private slots:
   void testEndianess();
   void testFrequencyNearestMap();
   void testLevelRangeMap();
+  void testLevel();
 };
 
 #endif // UTILSTEST_HH
