@@ -13,6 +13,11 @@ D890UVLimits::D890UVLimits(const std::initializer_list<std::pair<Frequency, Freq
                            const QString &hardwareRevision, QObject *parent)
   : AnytoneLimits(hardwareRevision, "V100", true, parent)
 {
+  // Define limits for satellite config
+  _hasSatelliteConfig          = true;
+  _satelliteConfigImplemented  = true;
+  _numSatellites               = 25;
+
   // None of the general settings are written.
   add("settings", new RadioLimitIgnored(RadioLimitIssue::Hint));
 

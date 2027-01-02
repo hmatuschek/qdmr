@@ -147,7 +147,7 @@ D890UV::startUploadCallsignDB(UserDatabase *db, const CallsignDB::Flags &selecti
 bool
 D890UV::startUploadSatelliteConfig(SatelliteDatabase *db, const TransferFlags &flags, const ErrorStack &err) {
   Q_UNUSED(db); Q_UNUSED(flags);
-  errMsg(err) << tr("Writing the satellite config to the AT-D890UV is not implemented yet.");
+  return AnytoneRadio::startUploadSatelliteConfig(db, flags, err);
   return false;
 }
 
